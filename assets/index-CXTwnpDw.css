@@ -125,6 +125,80 @@ h1, h2 { font-family: var(--serif); font-weight: 700; line-height: 1.3; }
   :root:not([data-size='1'], [data-size='2']) { --text: 1.1875rem; }
 }
 
+/* ---------- 平面圖 ---------- */
+.map { position: absolute; inset: 0; background: #16203a; padding: 8px; overflow-y: auto; cursor: default; }
+.map .house { min-height: 100%; }
+.house { display: flex; flex-direction: column; gap: 8px; max-width: 640px; margin: 0 auto; }
+.floors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.floors button { min-height: 48px; border-radius: 12px; border: 1.5px solid var(--line); display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 2px; font-size: .9375rem; white-space: nowrap; }
+.floors button[aria-pressed='true'] { background: var(--paper); color: var(--ink); border-color: var(--paper); font-weight: 700; }
+.dots { display: flex; gap: 2px; }
+.dots i { width: 9px; height: 9px; border-radius: 50%; box-shadow: 0 0 0 1px rgb(19 27 49 / .5); }
+.board { flex: 1; display: grid; gap: 8px; }
+.floor-1 {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: minmax(48px, .8fr) minmax(48px, .9fr) minmax(58px, 1.5fr) minmax(58px, 1.3fr) 22px;
+  grid-template-areas: 'beach beach beach beach beach beach' 'deck deck deck garden garden garden'
+    'living living living kitchen kitchen back' 'staff entrance stairs1 laundry storage garage' 'yard yard yard yard yard yard';
+}
+.floor-2 {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: minmax(52px, .7fr) minmax(90px, 1.6fr) minmax(52px, .7fr);
+  grid-template-areas: 'balcony balcony balcony balcony balcony balcony balcony balcony balcony balcony balcony balcony'
+    'room3 room3 room3 room3 room3 lounge lounge lounge room2 room2 room2 room2'
+    'bathA bathA vanity vanity vanity stairs2 stairs2 stairs2 bathB bathB luggage luggage';
+}
+.floor-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: 48px minmax(110px, 1fr) 48px;
+  grid-template-areas: 'line line tank' 'roof roof roof' '. stairs3 .';
+}
+/* 房子的牆：墊在室內空間底下，縫隙就成了牆 */
+.shell { background: #c9cfe0; border-radius: 8px; margin: -4px; }
+.floor-1 .shell { grid-area: 3 / 1 / 5 / 6; }
+.floor-2 .shell { grid-area: 2 / 1 / 4 / 13; }
+.cell { display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; gap: 2px 8px; min-width: 0; padding: 3px 0; border-radius: 5px; font-size: .8125rem; line-height: 1.25; text-align: center; }
+.cell span:first-child { white-space: pre-line; }
+.fixed { background: #8e98b4; color: #1c2542; }
+.fixed[style*='yard'] { background: none; color: var(--mute); }
+.room { background: #35456f; border: 2px solid transparent; transition: background .15s; }
+.at-beach { background: linear-gradient(#2f5c86 0 38%, #6d6247 38%); }
+.at-deck { background: #6a5442; }
+.at-garden, .at-back { background: #35604c; }
+.at-balcony { background: #5b5f7d; }
+.at-roof { background: #4b5474; }
+.at-garage { background: #4a4f60; }
+.shut { color: #b9c2da; background: #232c47; }
+.at-beach.shut { background: linear-gradient(#24405f 0 38%, #3a3a3c 38%); }
+.room[aria-pressed='true'] { border-color: var(--moon); box-shadow: 0 0 0 2px var(--moon); color: #fff; }
+.faces { display: flex; }
+.faces:empty { display: none; }
+.face { position: relative; flex: none; display: block; width: 28px; height: 28px; border-radius: 50%; background: var(--who); box-shadow: 0 0 0 1.5px #16203a; }
+.face svg { width: 100%; height: 100%; border-radius: 50%; }
+.faces .face + .face { margin-left: -9px; }
+.face.me { box-shadow: 0 0 0 2.5px var(--moon); z-index: 1; }
+.go-info { min-height: 3.2em; font-size: .9375rem; line-height: 1.6; color: #dbe1f0; }
+.go-title { font-weight: 700; color: var(--paper); font-size: 1rem; }
+.go { width: 100%; min-height: 54px; padding: 8px 16px; border-radius: 14px; background: var(--moon); color: var(--ink); font-weight: 700; font-size: 1.0625rem; }
+.go:disabled { background: var(--ink-2); color: var(--mute); font-weight: 400; }
+.exploring .talk { padding-bottom: 6px; }
+.exploring .toasts { display: none; }
+@media (max-height: 480px) {
+  .map { padding-block: 6px; }
+  .map .floor-1 { grid-template-rows: 48px 48px minmax(50px, 1.4fr) minmax(54px, 1.2fr) 18px; gap: 8px; }
+}
+@media (min-width: 1000px) and (min-height: 600px) {
+  .map { display: grid; align-items: center; padding: 24px; }
+  .map .house { width: 100%; min-height: min(100%, 700px); }
+  .map .cell { font-size: 1rem; }
+  .map .face { width: 38px; height: 38px; }
+}
+.sheet .house { gap: 10px; margin-inline: -8px; }
+.sheet .board { flex: none; height: 330px; }
+.sheet .go-info { padding-top: 12px; min-height: 4.6em; }
+.whereabouts { list-style: none; padding: 6px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px 12px; font-size: .9375rem; }
+.whereabouts li { display: flex; align-items: center; gap: 10px; }
+
 /* ---------- 選單 ---------- */
 .sheet { border: 0; padding: 0; width: 100%; max-width: 560px; max-height: 88dvh; margin: auto auto 0; background: var(--ink-2); color: var(--paper); border-radius: 20px 20px 0 0; }
 .sheet::backdrop { background: rgb(8 12 24 / .66); }
@@ -185,6 +259,7 @@ progress::-moz-progress-bar { background: var(--who); }
 .primary { background: var(--moon); color: var(--ink); font-weight: 700; }
 .primary small { display: block; font-weight: 400; font-size: .875rem; }
 .secondary { background: rgb(19 27 49 / .82); border: 1.5px solid #6d7fae; }
+.title-note { padding: 8px 14px; border-radius: 12px; background: rgb(19 27 49 / .82); font-size: .9375rem; }
 .credit { font-size: .875rem; color: #d5dcef; }
 
 /* 手機橫式：標題在左、按鈕在右，不用捲動 */
