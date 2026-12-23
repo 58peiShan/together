@@ -1,0 +1,564 @@
+import './style.css';
+import { Story } from 'inkjs';
+import storyJson from 'virtual:story';
+import { CHARACTERS, IDS, byKey, isId, rename, type Id, type Pose } from './characters';
+import { avatar, portrait } from './silhouettes';
+import { moon, scene } from './scenes';
+import { SLOTS, parse, read, readSettings, write, writeSettings, type Line, type Slot, type Snapshot, type Stage } from './save';
+
+const POSES = ['normal', 'happy', 'shy', 'hurt'];
+const LAST_DAY = 14;
+const LOG_LIMIT = 300;
+
+const app = document.querySelector<HTMLDivElement>('#app')!;
+const settings = readSettings();
+
+let story: Story | null = null;
+let pov: Id = 'suyoung';
+let line: Line = { who: '', text: '' };
+let stage: Stage = { group: false, cast: [], focus: null };
+let bg = 'house', day = 1, phase = '', ended = false;
+let log: Line[] = [];
+let lastAdvance = 0;
+let storageWarned = false;
+
+// ---------- 小工具 ----------
+function el<K extends keyof HTMLElementTagNameMap>(tag: K, className = '', text = ''): HTMLElementTagNameMap[K] {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text) node.textContent = text;
+  return node;
+}
+/** 只用於程式內建的 SVG，不可傳入存檔或劇本文字 */
+function art(className: string, svg: string): HTMLDivElement {
+  const node = el('div', className);
+  node.innerHTML = svg;
+  return node;
+}
+function button(label: string, className: string, onClick: () => void): HTMLButtonElement {
+  const node = el('button', className, label);
+  node.type = 'button';
+  node.addEventListener('click', onClick);
+  return node;
+}
+const num = (name: string) => Number(story?.variablesState[name] ?? 0);
+const others = () => IDS.filter(id => id !== pov);
+
+function applySettings() {
+  document.documentElement.dataset.size = String(settings.size);
+}
+
+// ---------- 遊戲狀態 ----------
+function newStory(): Story {
+  const s = new Story(storyJson);
+  s.onError = message => console.error(message);
+  return s;
+}
+
+function snapshot(): Snapshot {
+  return { version: 1, pov, ink: story!.state.ToJson(), line, stage, bg, day, phase, ended, log, time: Date.now() };
+}
+
+function autosave() {
+  if (!write('auto', snapshot()) && !storageWarned) {
+    storageWarned = true;
+    toast('這個瀏覽器無法自動存檔，離開後進度會消失。');
+  }
+}
+
+function start(id: Id) {
+  pov = id;
+  story = newStory();
+  story.ChoosePathString(`${id}_d1`);
+  log = [];
+  stage = { group: false, cast: [], focus: null };
+  ended = false;
+  showGame();
+  advance(true);
+}
+
+function load(data: Snapshot): boolean {
+  const next = newStory();
+  try { next.state.LoadJson(data.ink); } catch { return false; }
+  story = next;
+  ({ pov, line, stage, bg, day, phase, ended, log } = structuredClone(data));
+  showGame();
+  render();
+  return true;
+}
+
+function applyTags(tags: string[]): Pose | null {
+  let pose: Pose | null = null;
+  for (const tag of tags) {
+    const at = tag.indexOf(':');
+    const name = (at < 0 ? tag : tag.slice(0, at)).trim(), value = at < 0 ? '' : tag.slice(at + 1).trim();
+    if (POSES.includes(name)) pose = name as Pose;
+    else if (name === 'day') day = Number(value);
+    else if (name === 'phase') phase = value;
+    else if (name === 'bg') bg = value;
+    else if (name === 'clear') stage = { group: false, cast: [], focus: null };
+    else if (name === 'group') stage = { group: true, cast: others().map(id => ({ id, pose: 'normal' })), focus: null };
+    else if (name === 'end') ended = true;
+    else if (name === 'show') {
+      const [id, p = 'normal'] = value.split(' ');
+      if (isId(id)) stage = { group: false, cast: [{ id, pose: p as Pose }], focus: null };
+    }
+  }
+  return pose;
+}
+
+type Stats = Record<string, number>;
+const stats = (): Stats => Object.fromEntries(others().flatMap(id => [[`h_${id}`, num(`h_${id}`)], [`t_${id}`, num(`t_${id}`)]]));
+
+function announce(before: Stats) {
+  const after = stats();
+  for (const id of others()) {
+    const dh = after[`h_${id}`] - before[`h_${id}`], dt = after[`t_${id}`] - before[`t_${id}`];
+    const name = CHARACTERS[id].name;
+    if (settings.numbers) {
+      const parts = [dh && `心動 ${dh > 0 ? '+' : ''}${dh}`, dt && `信任 ${dt > 0 ? '+' : ''}${dt}`].filter(Boolean);
+      if (parts.length) toast(`${name}　${parts.join('　')}`, id);
+    } else if (dh <= -3) toast(`${name}移開了視線`, id);
+    else if (dt >= 3) toast(`${name}好像比較放心了`, id);
+    else if (dh >= 3) toast(`${name}多看了妳一眼`, id);
+  }
+}
+
+/** 前進一段；空白行會自動略過 */
+function advance(force = false) {
+  if (!story) return;
+  const now = performance.now();
+  if (!force && now - lastAdvance < 140) return;
+  lastAdvance = now;
+  if (ended && !story.canContinue) { showEnding(); return; }
+  if (!story.canContinue) return;
+
+  const before = stats();
+  let text = '', tags: string[] = [];
+  while (story.canContinue && !text) {
+    text = story.Continue()?.trim() ?? '';
+    tags = tags.concat(story.currentTags ?? []);
+  }
+  const pose = applyTags(tags);
+  if (text) {
+    const spoken = text.match(/^([^「：]{1,4})：(「[\s\S]*)$/);
+    const who = spoken?.[1] ?? '';
+    const id = byKey(who);
+    if (spoken && (id || who === '我' || who === '製作人')) {
+      line = { who, text: spoken[2] };
+      if (id && id !== pov) {
+        const present = stage.cast.find(c => c.id === id);
+        if (present) { if (pose) present.pose = pose; else if (stage.group) present.pose = 'normal'; }
+        else stage = { group: false, cast: [{ id, pose: pose ?? 'normal' }], focus: null };
+      }
+      stage.focus = id && id !== pov ? id : null;
+    } else {
+      line = { who: '', text, phone: tags.includes('phone') };
+      stage.focus = null;
+    }
+    log.push(line);
+    if (log.length > LOG_LIMIT) log = log.slice(-LOG_LIMIT);
+  }
+  render();
+  announce(before);
+  if (/^「叮/.test(text)) ring();
+  autosave();
+}
+
+function choose(index: number) {
+  if (!story) return;
+  const choice = story.currentChoices[index];
+  if (!choice) return;
+  log.push({ who: '選擇', text: choice.text });
+  story.ChooseChoiceIndex(index);
+  advance(true);
+}
+
+// ---------- 遊戲畫面 ----------
+const ui = {
+  root: el('main', 'game'),
+  bar: el('header', 'bar'),
+  moon: el('span', 'moon'),
+  day: el('strong', 'day'),
+  phase: el('span', 'phase'),
+  stage: el('div', 'stage'),
+  scene: el('div', 'scene'),
+  cast: el('div', 'cast'),
+  rings: el('div', 'rings'),
+  toasts: el('div', 'toasts'),
+  panel: el('section', 'panel'),
+  name: el('p', 'speaker'),
+  text: el('p', 'text'),
+  next: button('繼續', 'next', () => advance()),
+  choices: el('div', 'choices'),
+};
+
+function buildGame() {
+  const when = el('p', 'when');
+  when.append(ui.day, ui.phase);
+  const tools = el('nav', 'tools');
+  tools.setAttribute('aria-label', '遊戲選單');
+  tools.append(button('關係', 'tool', () => openSheet('mood')), button('回顧', 'tool', () => openSheet('log')), button('選單', 'tool', () => openSheet('menu')));
+  ui.bar.append(ui.moon, when, tools);
+  ui.toasts.setAttribute('role', 'status');
+  ui.stage.append(ui.scene, ui.cast, ui.rings, ui.toasts);
+  ui.text.setAttribute('aria-live', 'polite');
+  const talk = el('div', 'talk');
+  talk.append(ui.name, ui.text, ui.next);
+  // 整個對話區與畫面都能點，方便單手操作；按鈕本身已會處理自己的點擊
+  const tap = (event: Event) => {
+    if ((event.target as Element).closest('button')) return;
+    if (getSelection()?.toString()) return;
+    advance();
+  };
+  talk.addEventListener('click', tap);
+  ui.stage.addEventListener('click', tap);
+  ui.panel.append(talk, ui.choices);
+  ui.root.tabIndex = -1;
+  ui.root.append(ui.bar, ui.stage, ui.panel);
+}
+
+function showGame() {
+  app.replaceChildren(ui.root);
+  ui.toasts.replaceChildren();
+  ui.scene.dataset.name = '';
+}
+
+function render() {
+  if (!story) return;
+  ui.moon.innerHTML = moon(day, 30);
+  ui.day.textContent = `第 ${day} 天`;
+  ui.phase.textContent = phase;
+
+  const place = `${bg}-${day}`;
+  if (ui.scene.dataset.name !== place) {
+    ui.scene.dataset.name = place;
+    ui.scene.innerHTML = scene(bg, day);
+  }
+  const signature = stage.cast.map(c => c.id + c.pose).join() + stage.focus + stage.group;
+  if (ui.cast.dataset.sig !== signature || !ui.cast.childElementCount) {
+    const shown = new Set([...ui.cast.children].map(n => (n as HTMLElement).dataset.id));
+    ui.cast.dataset.sig = signature;
+    ui.cast.className = `cast ${stage.group ? 'is-group' : 'is-single'}`;
+    ui.cast.replaceChildren(...stage.cast.map(({ id, pose }) => {
+      const node = art('person', portrait(id, pose));
+      node.dataset.id = id;
+      if (!shown.has(id)) node.classList.add('enter');
+      if (stage.group && stage.focus && stage.focus !== id) node.classList.add('dim');
+      return node;
+    }));
+  }
+
+  const id = byKey(line.who);
+  ui.name.textContent = line.who === '我' ? CHARACTERS[pov].name : rename(line.who);
+  ui.name.hidden = !line.who;
+  ui.name.style.setProperty('--who', id ? CHARACTERS[id].color : line.who === '我' ? CHARACTERS[pov].color : '#aeb9d6');
+  ui.text.textContent = rename(line.text);
+  ui.text.className = `text${line.who ? '' : ' narration'}${line.phone ? ' phone' : ''}`;
+  ui.text.getAnimations().forEach(a => a.cancel());
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) ui.text.animate([{ opacity: 0.15 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
+
+  renderChoices();
+  ui.panel.scrollTop = 0;
+}
+
+function renderChoices() {
+  const choices = story!.canContinue ? [] : story!.currentChoices;
+  ui.next.hidden = choices.length > 0;
+  ui.root.classList.toggle('choosing', choices.length > 0);
+  const nodes = choices.map((choice, i) => {
+    const node = button('', 'choice', () => choose(i));
+    const who = choice.tags?.find(t => t.startsWith('who:'))?.slice(4).trim() ?? '';
+    if (isId(who)) {
+      node.append(art('choice-face', avatar(who)));
+      node.style.setProperty('--who', CHARACTERS[who].color);
+    }
+    node.append(el('span', '', rename(choice.text)));
+    node.disabled = true;
+    return node;
+  });
+  ui.choices.replaceChildren(...nodes);
+  ui.choices.hidden = !nodes.length;
+  // 避免連點對話時誤選
+  if (nodes.length) setTimeout(() => nodes.forEach(n => { n.disabled = false; }), 380);
+}
+
+function ring() {
+  ui.rings.replaceChildren(...[0, 1, 2].map(i => {
+    const node = el('i');
+    node.style.animationDelay = `${i * 0.28}s`;
+    return node;
+  }));
+  setTimeout(() => ui.rings.replaceChildren(), 2600);
+  if (settings.vibrate) navigator.vibrate?.([70, 60, 70]);
+}
+
+function toast(text: string, id?: Id) {
+  const node = el('p', 'toast', text);
+  if (id) node.style.setProperty('--who', CHARACTERS[id].color);
+  const host = ui.toasts.isConnected ? ui.toasts : app;
+  host.append(node);
+  setTimeout(() => node.remove(), 2600);
+}
+
+// ---------- 選單 ----------
+type SheetName = 'mood' | 'log' | 'menu';
+const sheet = el('dialog', 'sheet');
+document.body.append(sheet);
+sheet.addEventListener('click', event => { if (event.target === sheet) sheet.close(); });
+// 關閉後把焦點交回對話區，空白鍵才會推進劇情而不是再打開選單
+sheet.addEventListener('close', () => {
+  if (ui.root.isConnected) (ui.next.hidden ? ui.root : ui.next).focus({ preventScroll: true });
+});
+
+function openSheet(name: SheetName) {
+  const titles: Record<SheetName, string> = { mood: '目前的關係', log: '對話回顧', menu: '選單' };
+  const box = el('div', 'sheet-box');
+  const head = el('div', 'sheet-head');
+  head.append(el('h2', '', titles[name]), button('關閉', 'tool', () => sheet.close()));
+  const body = el('div', 'sheet-body');
+  ({ mood: moodSheet, log: logSheet, menu: menuSheet })[name](body);
+  box.append(head, body);
+  sheet.replaceChildren(box);
+  sheet.setAttribute('aria-label', titles[name]);
+  if (!sheet.open) sheet.showModal();
+  if (name === 'log') body.scrollTop = body.scrollHeight;
+}
+
+function mood(h: number, t: number): string {
+  if (h >= 70) return t >= 45 ? '她的眼睛一直在找妳' : '很喜歡妳，但還在害怕';
+  if (h >= 40) return '在意到有點藏不住';
+  if (h >= 20) return '心鈴可能會為妳而響';
+  if (h >= 10) return '開始記得妳說過的話';
+  if (h >= 4) return '有一點好奇';
+  return '還不太認識妳';
+}
+
+/** 她對別人的好感比對玩家高時，透露一點跡象 */
+function rivalHint(h: number, o: number, rival: string): string {
+  if (!isId(rival) || o < 15 || o <= h) return '';
+  const name = CHARACTERS[rival].name;
+  if (o >= 50) return `她的眼睛一直跟著${name}`;
+  if (o >= 30) return `她的心，正往${name}那邊去`;
+  return `最近常和${name}待在一起`;
+}
+
+function moodSheet(body: HTMLElement) {
+  if (!story) return;
+  for (const id of others()) {
+    const h = num(`h_${id}`), t = num(`t_${id}`), o = num(`o_${id}`);
+    const row = el('div', 'mood');
+    row.style.setProperty('--who', CHARACTERS[id].color);
+    const info = el('div');
+    info.append(el('strong', '', CHARACTERS[id].name), el('p', '', mood(h, t)));
+    const rival = String(story.variablesState[`p_${id}`] ?? '');
+    const hint = rivalHint(h, o, rival);
+    if (hint) info.append(el('p', 'rival', hint));
+    if (settings.numbers) {
+      info.append(meter('心動', h), meter('信任', t));
+      if (isId(rival)) info.append(meter(`對${CHARACTERS[rival].name}`, o));
+    }
+    row.append(art('mood-face', avatar(id)), info);
+    body.append(row);
+  }
+  if (settings.numbers) body.append(el('p', 'note', `曖昧度 ${num('flirt')}／10　觀眾人氣 ${num('pop')}／100`));
+  else body.append(el('p', 'note', '想看確切數字，可以到「選單」開啟數值顯示。'));
+}
+
+function meter(label: string, value: number) {
+  const node = el('label', 'meter');
+  const bar = el('progress');
+  bar.max = 100;
+  bar.value = value;
+  node.append(el('span', '', label), bar, el('span', 'meter-value', String(value)));
+  return node;
+}
+
+function logSheet(body: HTMLElement) {
+  body.classList.add('log');
+  for (const item of log) {
+    const p = el('p', item.who === '選擇' ? 'log-choice' : item.who ? 'log-line' : 'log-line narration');
+    if (item.who && item.who !== '選擇') {
+      const id = item.who === '我' ? pov : byKey(item.who);
+      const name = el('b', '', item.who === '我' ? CHARACTERS[pov].name : rename(item.who));
+      if (id) name.style.color = CHARACTERS[id].color;
+      p.append(name);
+    }
+    p.append(rename(item.text));
+    body.append(p);
+  }
+}
+
+const describe = (s: Snapshot) => `${CHARACTERS[s.pov].name}　第 ${s.day} 天・${s.phase}`;
+const when = (time: number) => new Date(time).toLocaleString('zh-TW', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+function saveRows(body: HTMLElement, canSave: boolean) {
+  for (const slot of SLOTS) {
+    const data = read(slot);
+    const row = el('div', 'slot');
+    const info = el('div');
+    info.append(el('strong', '', slot === 'auto' ? '自動存檔' : `存檔 ${slot}`), el('p', '', data ? `${describe(data)}　${when(data.time)}` : '空的'));
+    const actions = el('div', 'slot-actions');
+    if (canSave && slot !== 'auto') actions.append(confirmButton('存檔', data ? '覆蓋？' : '', () => {
+      if (write(slot, snapshot())) openSheet('menu');
+      else sheetNote(body, '存檔失敗，瀏覽器可能處於無痕模式或空間不足。');
+    }));
+    if (data) actions.append(confirmButton('讀取', canSave ? '放棄目前進度？' : '', () => restore(slot, body)));
+    row.append(info, actions);
+    body.append(row);
+  }
+}
+
+/** 第一次點擊改為確認文字，第二次才執行 */
+function confirmButton(label: string, ask: string, run: () => void) {
+  let armed = !ask;
+  const node = button(label, 'small', () => {
+    if (armed) { run(); return; }
+    armed = true;
+    node.textContent = ask;
+    node.classList.add('armed');
+    setTimeout(() => { if (node.isConnected) { armed = false; node.textContent = label; node.classList.remove('armed'); } }, 3000);
+  });
+  return node;
+}
+
+function restore(slot: Slot, body: HTMLElement) {
+  const data = read(slot);
+  if (data && load(data)) { sheet.close(); return; }
+  sheetNote(body, '這份存檔和目前版本的劇本不相容，無法讀取。');
+}
+
+function sheetNote(body: HTMLElement, text: string) {
+  body.querySelector('.alert')?.remove();
+  const node = el('p', 'alert', text);
+  node.setAttribute('role', 'alert');
+  body.prepend(node);
+}
+
+function toggle(label: string, value: boolean, change: (value: boolean) => void) {
+  const node = el('label', 'switch');
+  const input = el('input');
+  input.type = 'checkbox';
+  input.checked = value;
+  input.addEventListener('change', () => { change(input.checked); writeSettings(settings); });
+  node.append(el('span', '', label), input);
+  return node;
+}
+
+function menuSheet(body: HTMLElement) {
+  const playing = !!story && ui.root.isConnected;
+  body.append(el('h3', '', '存檔'));
+  saveRows(body, playing);
+
+  const transfer = el('div', 'row');
+  if (playing) transfer.append(button('匯出存檔', 'small', () => {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(snapshot())], { type: 'application/json' }));
+    const a = el('a');
+    a.href = url;
+    a.download = `第十四夜-${CHARACTERS[pov].name}-第${day}天.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }));
+  const file = el('input', 'visually-hidden');
+  file.type = 'file';
+  file.accept = '.json,application/json';
+  file.setAttribute('aria-label', '選擇要匯入的存檔');
+  file.addEventListener('change', async () => {
+    const data = file.files?.[0] ? parse(await file.files[0].text()) : null;
+    if (data && load(data)) { sheet.close(); autosave(); } else sheetNote(body, '這個檔案不是有效的存檔，目前進度沒有改變。');
+    file.value = '';
+  });
+  transfer.append(button('匯入存檔', 'small', () => file.click()), file);
+  body.append(transfer);
+
+  body.append(el('h3', '', '設定'));
+  const size = el('fieldset', 'sizes');
+  size.append(el('legend', '', '文字大小'));
+  (['標準', '大', '特大'] as const).forEach((label, i) => {
+    const option = button(label, 'small', () => {
+      settings.size = i as 0 | 1 | 2;
+      writeSettings(settings);
+      applySettings();
+      size.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+    });
+    option.setAttribute('aria-pressed', String(settings.size === i));
+    size.append(option);
+  });
+  body.append(size,
+    toggle('顯示心動與信任數值', settings.numbers, v => { settings.numbers = v; }),
+    toggle('心鈴響起時震動', settings.vibrate, v => { settings.vibrate = v; }));
+  if (playing) body.append(button('回到標題（進度已自動存檔）', 'wide', () => { sheet.close(); showTitle(); }));
+}
+
+// ---------- 標題、選角、結尾 ----------
+function showTitle() {
+  const root = el('main', 'title');
+  const words = el('div', 'title-words');
+  words.append(art('title-moon', moon(LAST_DAY, 120)), el('h1', '', '第十四夜'), el('p', '', '五個人，十四天。喜歡的話，鈴會先響。'));
+  const actions = el('div', 'title-actions');
+  const auto = read('auto');
+  if (auto) {
+    const go = button('', 'primary', () => { if (!load(auto)) { go.disabled = true; go.textContent = '存檔和新版劇本不相容'; } });
+    go.append(el('span', '', '繼續'), el('small', '', describe(auto)));
+    actions.append(go);
+  }
+  actions.append(button('新的開始', auto ? 'secondary' : 'primary', showSelect), button('讀取與設定', 'secondary', () => openSheet('menu')));
+  root.append(art('title-scene', scene('night', 0, 'YMin')), words, actions, el('p', 'credit', '試玩版・第 1–4 天。人物與情節皆為虛構。'));
+  app.replaceChildren(root);
+}
+
+function showSelect() {
+  const root = el('main', 'select');
+  const head = el('header', 'select-head');
+  head.append(button('返回', 'tool', showTitle), el('h1', '', '妳是誰？'));
+  const list = el('div', 'select-list');
+  for (const id of [...IDS].sort((a, b) => Number(CHARACTERS[b].playable) - Number(CHARACTERS[a].playable))) {
+    const c = CHARACTERS[id];
+    const card = button('', 'card', () => start(id));
+    card.style.setProperty('--who', c.color);
+    card.disabled = !c.playable;
+    const info = el('div', 'card-info');
+    info.append(el('strong', '', c.full), el('span', 'card-job', `${c.age} 歲・${c.job}`), el('p', '', c.line));
+    if (!c.playable) info.append(el('span', 'card-lock', '之後開放'));
+    card.append(art('card-art', portrait(id, 'normal')), info);
+    list.append(card);
+  }
+  root.append(head, list);
+  app.replaceChildren(root);
+  scrollTo(0, 0);
+}
+
+function showEnding() {
+  const root = el('main', 'ending');
+  const ranked = [...others()].sort((a, b) => num(`h_${b}`) - num(`h_${a}`));
+  root.append(art('ending-moon', moon(day, 88)), el('h1', '', '第四天的月亮'), el('p', 'ending-lead', `試玩版到這裡。這四天，${CHARACTERS[pov].name}留下的是：`));
+  for (const id of ranked) {
+    const h = num(`h_${id}`), o = num(`o_${id}`), rival = String(story!.variablesState[`p_${id}`] ?? '');
+    const row = el('div', 'mood');
+    row.style.setProperty('--who', CHARACTERS[id].color);
+    const info = el('div');
+    info.append(el('strong', '', CHARACTERS[id].name), el('p', '', mood(h, num(`t_${id}`))));
+    const hint = rivalHint(h, o, rival);
+    if (hint) info.append(el('p', 'rival', hint));
+    if (settings.numbers) info.append(meter('心動', h), meter('信任', num(`t_${id}`)));
+    row.append(art('mood-face', avatar(id, h >= 20 ? 'shy' : 'normal')), info);
+    root.append(row);
+  }
+  const actions = el('div', 'title-actions');
+  actions.append(button('換一個人再玩一次', 'primary', showSelect), button('回到標題', 'secondary', showTitle));
+  root.append(actions);
+  app.replaceChildren(root);
+  scrollTo(0, 0);
+}
+
+// ---------- 鍵盤 ----------
+document.addEventListener('keydown', event => {
+  if (sheet.open || !ui.root.isConnected || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+  const n = Number(event.key);
+  if (n >= 1 && n <= 9) { ui.choices.querySelectorAll('button')[n - 1]?.click(); return; }
+  if ((event.key === ' ' || event.key === 'Enter') && !(event.target as Element).closest('button')) { event.preventDefault(); advance(); }
+});
+
+buildGame();
+applySettings();
+showTitle();

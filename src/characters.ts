@@ -1,0 +1,31 @@
+export const IDS = ['hyun', 'kangki', 'wan', 'suyoung', 'lin'] as const;
+export type Id = (typeof IDS)[number];
+export type Pose = 'normal' | 'happy' | 'shy' | 'hurt';
+
+export interface Character {
+  /** 劇本（.ink）裡使用的名字，請勿更改 */
+  key: string;
+  /** 畫面上顯示的名字；想換名時只改 name 與 full */
+  name: string;
+  full: string;
+  age: number;
+  job: string;
+  color: string;
+  line: string;
+  playable: boolean;
+}
+
+export const CHARACTERS: Record<Id, Character> = {
+  hyun: { key: '裴現', name: '裴現', full: '裴現', age: 35, job: '花店店長', color: '#E88FB0', line: '話很少，笑聲很大。越在意，退得越遠。', playable: false },
+  kangki: { key: '康琪', name: '康琪', full: '康琪', age: 32, job: '流行舞舞者', color: '#E3B75F', line: '記得每個人累不累，忘了算自己。', playable: false },
+  wan: { key: '孫完', name: '孫完', full: '孫完', age: 32, job: '電台 DJ', color: '#5C95DB', line: '能接住所有冷場，接不住自己的真心。', playable: false },
+  suyoung: { key: '秀英', name: '秀英', full: '朴秀英', age: 30, job: '動保團體專員', color: '#5DB57B', line: '替狗說話能說一整天，輪到自己就詞窮。', playable: true },
+  lin: { key: '琳', name: '琳', full: '金琳', age: 27, job: '演員', color: '#A585DC', line: '等著小說般的戀愛，枕頭下藏著一份合約。', playable: true },
+};
+
+export const isId = (value: string): value is Id => (IDS as readonly string[]).includes(value);
+
+const renames = IDS.map(id => CHARACTERS[id]).filter(c => c.key !== c.name);
+export const rename = (text: string) => renames.reduce((t, c) => t.replaceAll(c.key, c.name), text);
+
+export const byKey = (key: string) => IDS.find(id => CHARACTERS[id].key === key);

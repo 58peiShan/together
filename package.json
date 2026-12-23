@@ -1,0 +1,23 @@
+{
+  "name": "fourteenth-night",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --configLoader native",
+    "build": "tsc --noEmit && vite build --configLoader native",
+    "preview": "vite preview --configLoader native",
+    "test": "node scripts/simulate.mjs",
+    "fonts": "node scripts/pick-fonts.mjs"
+  },
+  "dependencies": {
+    "inkjs": "^2.4.1"
+  },
+  "devDependencies": {
+    "@fontsource/noto-serif-tc": "^5.3.2",
+    "@types/node": "^26.6.12",
+    "subset-font": "^2.10.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}
