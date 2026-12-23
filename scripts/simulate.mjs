@@ -9,7 +9,9 @@ const RUNS = Number(runsArg), FOCUS = Number(focusArg);
 const NAMES = { hyun: '裴現', kangki: '康琪', wan: '孫完', suyoung: '秀英', lin: '琳' };
 const SPEAKERS = new Set([...Object.values(NAMES), '我', '製作人']);
 const POSES = new Set(['normal', 'happy', 'shy', 'hurt']);
-const BGS = new Set(['house', 'living', 'kitchen', 'night', 'garden', 'roof', 'garage', 'beach', 'rain', 'laundry', 'bedroom', 'field', 'studio', 'radio', 'shelter']);
+const BGS = new Set(['house', 'living', 'kitchen', 'entrance', 'laundry', 'storage', 'garage', 'back', 'deck', 'garden', 'beach', 'room2', 'room3', 'lounge', 'balcony', 'roof', 'night', 'field', 'studio', 'radio', 'pier', 'shelter']);
+const TIMES = new Set(['dawn', 'dusk', 'night', 'rain', 'storm']);
+const PLACES = new Set(['living', 'kitchen', 'entrance', 'laundry', 'storage', 'garage', 'back', 'deck', 'garden', 'beach', 'room3', 'lounge', 'room2', 'balcony', 'roof']);
 
 const { json, warnings } = compileStory();
 const problems = new Set();
@@ -18,7 +20,10 @@ if (warnings) problems.add('編譯警告：\n' + warnings);
 function checkTag(tag, line) {
   const [key, value = ''] = tag.split(':').map(s => s.trim());
   if (POSES.has(key) || ['clear', 'group', 'phone', 'end'].includes(key)) return;
-  if (key === 'bg' && BGS.has(value)) return;
+  if (key === 'bg') {
+    const [base, time] = value.split('-');
+    if (BGS.has(base) && (!time || TIMES.has(time))) return;
+  }
   if (['day', 'phase'].includes(key) && value) return;
   if (key === 'show') {
     const [id, pose = 'normal'] = value.split(' ');
@@ -29,6 +34,17 @@ function checkTag(tag, line) {
 
 const story = new Story(json);
 story.onError = message => problems.add(message);
+
+/** 位置必須是已知地點或外出；分房後固定兩人一間、三人一間 */
+function checkPlaces(line) {
+  const v = story.variablesState, ids = Object.keys(NAMES);
+  for (const id of ids) {
+    const at = v['loc_' + id];
+    if (at !== 'out' && !PLACES.has(at)) problems.add(`位置錯誤：${NAMES[id]}在「${at}」：${line}`);
+  }
+  const rooms = ids.map(id => v['room_' + id]).sort().join();
+  if (rooms !== ',,,,' && rooms !== 'room2,room2,room3,room3,room3') problems.add(`分房錯誤：${rooms}`);
+}
 
 function play(pov, pick) {
   story.ResetState();
@@ -41,13 +57,20 @@ function play(pov, pick) {
       for (const tag of story.currentTags) { checkTag(tag, line); if (tag === 'end') ended = true; }
       chars += line.length;
       if (line.length > 90) problems.add(`過長（${line.length}）：${line}`);
+      checkPlaces(line);
       const speaker = line.match(/^([^「：]{1,6})：「/)?.[1];
       if (speaker && !SPEAKERS.has(speaker) && !/^我|字$/.test(speaker)) problems.add(`未知說話者：${line}`);
       if (speaker === NAMES[pov]) problems.add(`扮演者應寫「我」：${line}`);
     }
     const choices = story.currentChoices;
     if (!choices.length) break;
-    for (const c of choices) for (const t of c.tags ?? []) if (!NAMES[t.replace('who:', '')]) problems.add('選項標籤錯誤：' + t);
+    for (const c of choices) for (const t of c.tags ?? []) if (!NAMES[t.replace('who:', '')] && !PLACES.has(t.replace('go:', ''))) problems.add('選項標籤錯誤：' + t);
+    // 每次探索都要找得到其他四個人
+    const goes = choices.flatMap(c => c.tags ?? []).filter(t => t.startsWith('go:')).map(t => t.slice(3));
+    if (goes.length) {
+      if (goes.length !== choices.length) problems.add('探索選項混入了其他選項');
+      for (const id in NAMES) if (id !== pov && !goes.includes(story.variablesState['loc_' + id])) problems.add(`${pov} 第 ${story.variablesState.day} 天探索找不到${NAMES[id]}（${story.variablesState['loc_' + id]}）`);
+    }
     story.ChooseChoiceIndex(pick(choices, story.variablesState));
   }
   if (!ended) problems.add(`${pov} 沒有走到結尾`);
@@ -57,9 +80,9 @@ function play(pov, pick) {
 }
 
 const random = choices => Math.floor(Math.random() * choices.length);
-// 專攻：有指名選項時選她，其餘隨機
-const focus = id => choices => {
-  const i = choices.findIndex(c => c.tags?.includes('who:' + id));
+// 專攻：有指名選項時選她，探索時直接去找她，其餘隨機
+const focus = id => (choices, state) => {
+  const i = choices.findIndex(c => c.tags?.includes('who:' + id) || c.tags?.includes('go:' + state['loc_' + id]));
   return i >= 0 ? i : random(choices);
 };
 const avg = list => (list.reduce((a, b) => a + b, 0) / list.length).toFixed(1);

@@ -7,7 +7,7 @@ import subsetFont from 'subset-font';
 const root = path.resolve(import.meta.dirname, '..');
 const from = path.join(root, 'node_modules/@fontsource/noto-serif-tc');
 
-const text = '第十四夜天0123456789 妳是誰？目前的關係對話回顧選單的月亮製作人我'
+const text = '第十四夜天0123456789 妳是誰？平面圖目前的關係對話回顧選單的月亮製作人我'
   + '裴現康琪孫完秀英朴秀英琳金琳'
   + '一二三五六七八九';
 const codes = [...new Set(text)].map(c => c.codePointAt(0));

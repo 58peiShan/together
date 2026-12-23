@@ -2,9 +2,10 @@ import './style.css';
 import { Story } from 'inkjs';
 import storyJson from 'virtual:story';
 import { CHARACTERS, IDS, byKey, isId, rename, type Id, type Pose } from './characters';
+import { PLACES, closedReason, face, houseMap, names, peopleAt, residents, type Where } from './house';
 import { avatar, portrait } from './silhouettes';
 import { moon, scene } from './scenes';
-import { SLOTS, parse, read, readSettings, write, writeSettings, type Line, type Slot, type Snapshot, type Stage } from './save';
+import { SLOTS, VERSION, outdated, parse, read, readSettings, write, writeSettings, type Line, type Slot, type Snapshot, type Stage } from './save';
 
 const POSES = ['normal', 'happy', 'shy', 'hurt'];
 const LAST_DAY = 14;
@@ -43,6 +44,11 @@ function button(label: string, className: string, onClick: () => void): HTMLButt
 }
 const num = (name: string) => Number(story?.variablesState[name] ?? 0);
 const others = () => IDS.filter(id => id !== pov);
+const word = (name: string) => String(story?.variablesState[name] ?? '');
+const each = (prefix: string) => Object.fromEntries(IDS.map(id => [id, word(prefix + id)])) as Record<Id, string>;
+const where = (): Where => ({ me: pov, at: each('loc_'), room: each('room_'), on: story?.variablesState['map_on'] === true });
+/** 探索選項的地點代號；一般選項是空字串 */
+const goOf = (choice: { tags?: string[] | null }) => choice.tags?.find(t => t.startsWith('go:'))?.slice(3).trim() ?? '';
 
 function applySettings() {
   document.documentElement.dataset.size = String(settings.size);
@@ -56,7 +62,7 @@ function newStory(): Story {
 }
 
 function snapshot(): Snapshot {
-  return { version: 1, pov, ink: story!.state.ToJson(), line, stage, bg, day, phase, ended, log, time: Date.now() };
+  return { version: VERSION, pov, ink: story!.state.ToJson(), line, stage, bg, day, phase, ended, log, time: Date.now() };
 }
 
 function autosave() {
@@ -184,6 +190,7 @@ const ui = {
   stage: el('div', 'stage'),
   scene: el('div', 'scene'),
   cast: el('div', 'cast'),
+  map: el('div', 'map'),
   rings: el('div', 'rings'),
   toasts: el('div', 'toasts'),
   panel: el('section', 'panel'),
@@ -198,10 +205,10 @@ function buildGame() {
   when.append(ui.day, ui.phase);
   const tools = el('nav', 'tools');
   tools.setAttribute('aria-label', '遊戲選單');
-  tools.append(button('關係', 'tool', () => openSheet('mood')), button('回顧', 'tool', () => openSheet('log')), button('選單', 'tool', () => openSheet('menu')));
+  tools.append(button('地圖', 'tool', () => openSheet('map')), button('關係', 'tool', () => openSheet('mood')), button('回顧', 'tool', () => openSheet('log')), button('選單', 'tool', () => openSheet('menu')));
   ui.bar.append(ui.moon, when, tools);
   ui.toasts.setAttribute('role', 'status');
-  ui.stage.append(ui.scene, ui.cast, ui.rings, ui.toasts);
+  ui.stage.append(ui.scene, ui.cast, ui.map, ui.rings, ui.toasts);
   ui.text.setAttribute('aria-live', 'polite');
   const talk = el('div', 'talk');
   talk.append(ui.name, ui.text, ui.next);
@@ -266,6 +273,11 @@ function renderChoices() {
   const choices = story!.canContinue ? [] : story!.currentChoices;
   ui.next.hidden = choices.length > 0;
   ui.root.classList.toggle('choosing', choices.length > 0);
+  const exploring = choices.some(goOf);
+  ui.root.classList.toggle('exploring', exploring);
+  ui.map.hidden = !exploring;
+  if (exploring) { renderExplore(); return; }
+  ui.map.replaceChildren();
   const nodes = choices.map((choice, i) => {
     const node = button('', 'choice', () => choose(i));
     const who = choice.tags?.find(t => t.startsWith('who:'))?.slice(4).trim() ?? '';
@@ -281,6 +293,35 @@ function renderChoices() {
   ui.choices.hidden = !nodes.length;
   // 避免連點對話時誤選
   if (nodes.length) setTimeout(() => nodes.forEach(n => { n.disabled = false; }), 380);
+}
+
+/** 自由探索：在平面圖上選一個空間，再按下方按鈕過去 */
+function renderExplore() {
+  const w = where(), choices = story!.currentChoices;
+  const open = new Map(choices.map((c, i) => [goOf(c), i]));
+  const info = el('div', 'go-info');
+  info.setAttribute('aria-live', 'polite');
+  let target = -1;
+  const go = button('', 'go', () => { if (target >= 0) choose(target); });
+  const onPick = (place: string | null) => {
+    target = place ? open.get(place) ?? -1 : -1;
+    go.disabled = target < 0;
+    if (!place) {
+      info.replaceChildren(el('p', '', '點平面圖上的空間，看看那裡有誰。'));
+      go.textContent = '先選一個空間';
+      return;
+    }
+    const { name, note } = PLACES[place], people = peopleAt(w, place).filter(id => id !== pov);
+    const title = el('p', 'go-title', people.length ? `${name}・${names(people, pov)}在這裡` : name);
+    const more = target < 0 ? closedReason(place, day, word('seen').split(' ').includes(place), num('slots') <= 0)
+      : people.length ? '去找她的話，剩下的時間都會和她一起過。' : note;
+    info.replaceChildren(title, el('p', '', more));
+    go.textContent = target < 0 ? '現在不能去' : people.length ? `去${name}找${names(people, pov)}` : `去${name}看看`;
+  };
+  ui.map.replaceChildren(houseMap(w, { open: new Set(open.keys()), onPick }));
+  onPick(null);
+  ui.choices.replaceChildren(info, go);
+  ui.choices.hidden = false;
 }
 
 function ring() {
@@ -302,7 +343,7 @@ function toast(text: string, id?: Id) {
 }
 
 // ---------- 選單 ----------
-type SheetName = 'mood' | 'log' | 'menu';
+type SheetName = 'map' | 'mood' | 'log' | 'menu';
 const sheet = el('dialog', 'sheet');
 document.body.append(sheet);
 sheet.addEventListener('click', event => { if (event.target === sheet) sheet.close(); });
@@ -312,17 +353,40 @@ sheet.addEventListener('close', () => {
 });
 
 function openSheet(name: SheetName) {
-  const titles: Record<SheetName, string> = { mood: '目前的關係', log: '對話回顧', menu: '選單' };
+  const titles: Record<SheetName, string> = { map: '平面圖', mood: '目前的關係', log: '對話回顧', menu: '選單' };
   const box = el('div', 'sheet-box');
   const head = el('div', 'sheet-head');
   head.append(el('h2', '', titles[name]), button('關閉', 'tool', () => sheet.close()));
   const body = el('div', 'sheet-body');
-  ({ mood: moodSheet, log: logSheet, menu: menuSheet })[name](body);
+  ({ map: mapSheet, mood: moodSheet, log: logSheet, menu: menuSheet })[name](body);
   box.append(head, body);
   sheet.replaceChildren(box);
   sheet.setAttribute('aria-label', titles[name]);
   if (!sheet.open) sheet.showModal();
   if (name === 'log') body.scrollTop = body.scrollHeight;
+}
+
+function mapSheet(body: HTMLElement) {
+  if (!story) return;
+  const w = where();
+  const info = el('div', 'go-info');
+  info.setAttribute('aria-live', 'polite');
+  const onPick = (place: string | null) => {
+    if (!place) { info.replaceChildren(el('p', '', w.on ? '點一個空間，看看那裡的樣子。' : '熄燈以後，地圖就不再更新位置了。')); return; }
+    const people = peopleAt(w, place), live = residents(w, place);
+    info.replaceChildren(el('p', 'go-title', people.length ? `${PLACES[place].name}・${names(people, pov)}在這裡` : PLACES[place].name),
+      el('p', '', PLACES[place].note + (live.length ? `住：${names(live, pov)}。` : '')));
+  };
+  onPick(null);
+  body.append(houseMap(w, { onPick }), info);
+  if (!w.on) return;
+  const list = el('ul', 'whereabouts');
+  for (const id of [pov, ...others()]) {
+    const row = el('li');
+    row.append(face(id, pov), el('span', '', `${CHARACTERS[id].name}　${PLACES[w.at[id]]?.name ?? '不在屋裡'}`));
+    list.append(row);
+  }
+  body.append(list);
 }
 
 function mood(h: number, t: number): string {
@@ -397,9 +461,9 @@ function saveRows(body: HTMLElement, canSave: boolean) {
     const data = read(slot);
     const row = el('div', 'slot');
     const info = el('div');
-    info.append(el('strong', '', slot === 'auto' ? '自動存檔' : `存檔 ${slot}`), el('p', '', data ? `${describe(data)}　${when(data.time)}` : '空的'));
+    info.append(el('strong', '', slot === 'auto' ? '自動存檔' : `存檔 ${slot}`), el('p', '', data ? `${describe(data)}　${when(data.time)}` : outdated(slot) ? '舊版劇本的存檔，無法接續' : '空的'));
     const actions = el('div', 'slot-actions');
-    if (canSave && slot !== 'auto') actions.append(confirmButton('存檔', data ? '覆蓋？' : '', () => {
+    if (canSave && slot !== 'auto') actions.append(confirmButton('存檔', data || outdated(slot) ? '覆蓋？' : '', () => {
       if (write(slot, snapshot())) openSheet('menu');
       else sheetNote(body, '存檔失敗，瀏覽器可能處於無痕模式或空間不足。');
     }));
@@ -502,6 +566,7 @@ function showTitle() {
     go.append(el('span', '', '繼續'), el('small', '', describe(auto)));
     actions.append(go);
   }
+  if (outdated('auto')) actions.append(el('p', 'title-note', '劇本改版了，之前的進度無法接續，請重新開始。'));
   actions.append(button('新的開始', auto ? 'secondary' : 'primary', showSelect), button('讀取與設定', 'secondary', () => openSheet('menu')));
   root.append(art('title-scene', scene('night', 0, 'YMin')), words, actions, el('p', 'credit', '試玩版・第 1–4 天。人物與情節皆為虛構。'));
   app.replaceChildren(root);

@@ -1,0 +1,316 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 2160" width="1500" height="2160" font-family="'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif">
+<rect width="1500" height="2160" fill="#fbfaf7"/>
+<text x="60" y="66" font-size="34" fill="#23262e" font-weight="700" text-anchor="start">《第十四夜》濟州島海邊小屋平面圖</text>
+<text x="60" y="104" font-size="19" fill="#5c6270" font-weight="400" text-anchor="start">兩層樓加屋頂。五位嘉賓分住二樓的雙人房與三人房，都是單人床；工作人員在一樓。粗線是牆，藍線是窗，虛線弧是門。</text>
+<clipPath id="site"><rect x="0" y="176" width="1500" height="1164"/></clipPath><g clip-path="url(#site)">
+<rect x="-0.2" y="153.2" width="1500" height="124.8" fill="#a9cfdd" />
+<rect x="-0.2" y="278" width="1500" height="96" fill="#f1e3c2" />
+<rect x="-0.2" y="374" width="1500" height="21.6" fill="#b9b5ac" />
+<rect x="-0.2" y="395.6" width="1500" height="948" fill="#cfdcb8" />
+<path d="M56 186.8q18 -9 36 0t36 0" fill="none" stroke="#7fb3c6" stroke-width="2.5"/>
+<path d="M267.2 210.8q18 -9 36 0t36 0" fill="none" stroke="#7fb3c6" stroke-width="2.5"/>
+<path d="M478.4 234.8q18 -9 36 0t36 0" fill="none" stroke="#7fb3c6" stroke-width="2.5"/>
+<path d="M689.6 186.8q18 -9 36 0t36 0" fill="none" stroke="#7fb3c6" stroke-width="2.5"/>
+<path d="M900.8 210.8q18 -9 36 0t36 0" fill="none" stroke="#7fb3c6" stroke-width="2.5"/>
+<path d="M1112 234.8q18 -9 36 0t36 0" fill="none" stroke="#7fb3c6" stroke-width="2.5"/>
+<path d="M1323.2 186.8q18 -9 36 0t36 0" fill="none" stroke="#7fb3c6" stroke-width="2.5"/>
+<text x="632" y="220.4" font-size="21" fill="#2f6177" font-weight="700" text-anchor="middle">海（東邊，日出方向）</text>
+<text x="632" y="335.6" font-size="20" fill="#84683a" font-weight="700" text-anchor="middle">沙灘</text>
+<text x="968" y="389.4" font-size="15" fill="#4d4a44" font-weight="700" text-anchor="middle">海堤</text>
+<text x="1313.6" y="335.6" font-size="17" fill="#84683a" font-weight="700" text-anchor="middle">往碼頭 →</text>
+<rect x="104" y="1190" width="1344" height="115.2" fill="#e4dfd4" />
+<text x="276.8" y="1257.2" font-size="18" fill="#5c6270" font-weight="700" text-anchor="middle">碎石前庭</text>
+<rect x="-0.2" y="1305.2" width="1500" height="38.4" fill="#cfccc6" />
+<text x="1323.2" y="1332.6" font-size="15" fill="#5c6270" font-weight="700" text-anchor="middle">進村的路</text>
+<path d="M651.2 441.2H104V1305.2H420.8M584 1305.2H1054.4M1294.4 1305.2H1448V441.2H728" fill="none" stroke="#55565a" stroke-width="9" stroke-dasharray="15 3"/>
+<text x="689.6" y="448.4" font-size="15" fill="#3f4a30" font-weight="700" text-anchor="middle">通海堤</text>
+<text x="228.8" y="474.8" font-size="15" fill="#3f4a30" font-weight="700" text-anchor="middle">黑色火山石矮牆</text>
+<rect x="248" y="594.8" width="355.2" height="115.2" fill="#dcbf96" stroke="#a78556" stroke-width="1.5"/>
+<line x1="248" y1="614" x2="603.2" y2="614" stroke="#c5a471" stroke-width="1" />
+<line x1="248" y1="633.2" x2="603.2" y2="633.2" stroke="#c5a471" stroke-width="1" />
+<line x1="248" y1="652.4" x2="603.2" y2="652.4" stroke="#c5a471" stroke-width="1" />
+<line x1="248" y1="671.6" x2="603.2" y2="671.6" stroke="#c5a471" stroke-width="1" />
+<line x1="248" y1="690.8" x2="603.2" y2="690.8" stroke="#c5a471" stroke-width="1" />
+<text x="425.6" y="654.8" font-size="18" fill="#23262e" font-weight="700" text-anchor="middle">木平台</text>
+<text x="1256" y="546.8" font-size="22" fill="#23262e" font-weight="700" text-anchor="middle">院子</text>
+<text x="1256" y="567.8" font-size="15" fill="#5c6270" text-anchor="middle">裴現的小花在最角落</text>
+<circle cx="1380.8" cy="484.4" r="7.7" fill="#e59ab4" stroke="#6d8455" stroke-width="2"/>
+<circle cx="1404.8" cy="503.6" r="7.7" fill="#fff" stroke="#6d8455" stroke-width="2"/>
+<circle cx="1361.6" cy="508.4" r="7.7" fill="#f0d271" stroke="#6d8455" stroke-width="2"/>
+<circle cx="1414.4" cy="537.2" r="7.7" fill="#e59ab4" stroke="#6d8455" stroke-width="2"/>
+<circle cx="1395.2" cy="556.4" r="7.7" fill="#f0d271" stroke="#6d8455" stroke-width="2"/>
+<rect x="1064" y="719.6" width="96" height="124.8" fill="#ffffff" opacity=".55" stroke="#8b8b8b" stroke-dasharray="6 4"/>
+<text x="1172" y="786.8" font-size="15" fill="#5c6270">後門屋簷</text>
+<rect x="200" y="710" width="864" height="480" fill="#f7f0e3" />
+<rect x="200" y="998" width="216" height="192" fill="#d5d8de" />
+<rect x="416" y="998" width="168" height="192" fill="#efe6d6" />
+<rect x="584" y="998" width="480" height="57.6" fill="#efe6d6" />
+<rect x="584" y="1055.6" width="144" height="134.4" fill="#ece2cf" />
+<rect x="728" y="1055.6" width="86.4" height="134.4" fill="#dbe9ec" />
+<rect x="814.4" y="1055.6" width="124.8" height="134.4" fill="#dbe9ec" />
+<rect x="939.2" y="1055.6" width="124.8" height="134.4" fill="#eadfd0" />
+<rect x="1064" y="878" width="220.8" height="312" fill="#dcdad5" />
+<rect x="219.2" y="767.6" width="52.8" height="172.8" fill="#c7a9b0" rx="4" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="219.2" y="911.6" width="163.2" height="52.8" fill="#c7a9b0" rx="4" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="310.4" y="806" width="91.2" height="72" fill="#c9b79c" rx="4" stroke="#8d7f69" stroke-width="1.2"/>
+<circle cx="243.2" cy="736.4" r="13.4" fill="#f6e3a8" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="391" y="977.8" width="45.1" height="12.5" fill="#ffffff" rx="1" stroke="#8d7f69" stroke-width="1.2"/>
+<text x="413.6" y="970.2" font-size="14" fill="#5c6270" font-weight="400" text-anchor="middle">白板</text>
+<rect x="670.4" y="786.8" width="115.2" height="76.8" fill="#c9b79c" rx="4" stroke="#8d7f69" stroke-width="1.2"/>
+<circle cx="689.6" cy="767.6" r="11.5" fill="#e7dac3" stroke="#8d7f69" stroke-width="1.2"/>
+<circle cx="728" cy="767.6" r="11.5" fill="#e7dac3" stroke="#8d7f69" stroke-width="1.2"/>
+<circle cx="766.4" cy="767.6" r="11.5" fill="#e7dac3" stroke="#8d7f69" stroke-width="1.2"/>
+<circle cx="689.6" cy="882.8" r="11.5" fill="#e7dac3" stroke="#8d7f69" stroke-width="1.2"/>
+<circle cx="728" cy="882.8" r="11.5" fill="#e7dac3" stroke="#8d7f69" stroke-width="1.2"/>
+<circle cx="766.4" cy="882.8" r="11.5" fill="#e7dac3" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="876.8" y="820.4" width="129.6" height="52.8" fill="#efe6d4" rx="4" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="833.6" y="718.6" width="220.8" height="28.8" fill="#c9b79c" rx="4" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="833.6" y="962" width="220.8" height="28.8" fill="#c9b79c" rx="4" stroke="#8d7f69" stroke-width="1.2"/>
+<circle cx="987.2" cy="976.4" r="8.6" fill="#8a8a8a" stroke="#8d7f69" stroke-width="1.2"/>
+<circle cx="1016" cy="976.4" r="8.6" fill="#8a8a8a" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="214.4" y="1012.4" width="36" height="153.6" fill="#b7bcc6" rx="4" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="276.8" y="1142" width="105.6" height="36" fill="#b7bcc6" rx="4" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="426.6" y="1122.8" width="24" height="57.6" fill="#c9b79c" rx="4" stroke="#8d7f69" stroke-width="1.2"/>
+<circle cx="438.6" cy="1129.5" r="3.8" fill="#fff" stroke="#8d7f69" stroke-width="1.2"/>
+<circle cx="438.6" cy="1140.6" r="3.8" fill="#fff" stroke="#8d7f69" stroke-width="1.2"/>
+<circle cx="438.6" cy="1151.6" r="3.8" fill="#fff" stroke="#8d7f69" stroke-width="1.2"/>
+<circle cx="438.6" cy="1162.6" r="3.8" fill="#fff" stroke="#8d7f69" stroke-width="1.2"/>
+<circle cx="438.6" cy="1173.7" r="3.8" fill="#fff" stroke="#8d7f69" stroke-width="1.2"/>
+<line x1="591.2" y1="1082" x2="591.2" y2="1173.2" stroke="#9b8d78" stroke-width="1.6" />
+<line x1="605.6" y1="1082" x2="605.6" y2="1173.2" stroke="#9b8d78" stroke-width="1.6" />
+<line x1="620" y1="1082" x2="620" y2="1173.2" stroke="#9b8d78" stroke-width="1.6" />
+<line x1="634.4" y1="1082" x2="634.4" y2="1173.2" stroke="#9b8d78" stroke-width="1.6" />
+<line x1="648.8" y1="1082" x2="648.8" y2="1173.2" stroke="#9b8d78" stroke-width="1.6" />
+<line x1="663.2" y1="1082" x2="663.2" y2="1173.2" stroke="#9b8d78" stroke-width="1.6" />
+<line x1="677.6" y1="1082" x2="677.6" y2="1173.2" stroke="#9b8d78" stroke-width="1.6" />
+<line x1="692" y1="1082" x2="692" y2="1173.2" stroke="#9b8d78" stroke-width="1.6" />
+<line x1="706.4" y1="1082" x2="706.4" y2="1173.2" stroke="#9b8d78" stroke-width="1.6" />
+<line x1="720.8" y1="1082" x2="720.8" y2="1173.2" stroke="#9b8d78" stroke-width="1.6" />
+<path d="M605.6 1127.6H704m-9 -6l9 6l-9 6" fill="none" stroke="#6b5e4b" stroke-width="2"/>
+<text x="656" y="1076" font-size="14" fill="#6b5e4b" text-anchor="middle">上二樓</text>
+<rect x="742.4" y="1146.8" width="24" height="28.8" fill="#fff" rx="4" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="821.6" y="1149.2" width="34.6" height="33.6" fill="#fff" rx="4" stroke="#8d7f69" stroke-width="1.2"/>
+<circle cx="838.9" cy="1166" r="10.6" fill="#a9c1c9" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="860" y="1149.2" width="34.6" height="33.6" fill="#fff" rx="4" stroke="#8d7f69" stroke-width="1.2"/>
+<circle cx="877.3" cy="1166" r="10.6" fill="#a9c1c9" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="898.4" y="1149.2" width="34.6" height="33.6" fill="#fff" rx="4" stroke="#8d7f69" stroke-width="1.2"/>
+<circle cx="915.7" cy="1166" r="10.6" fill="#a9c1c9" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="946.4" y="1144.4" width="33.6" height="36" fill="#d9c5cf" rx="8" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="984.8" y="1144.4" width="33.6" height="36" fill="#c5cfe0" rx="8" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="1023.2" y="1144.4" width="33.6" height="36" fill="#e2d6b8" rx="8" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="1025.6" y="1103.6" width="33.6" height="36" fill="#cfdac6" rx="8" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="1121.6" y="921.2" width="100.8" height="211.2" fill="#b8c4c4" rx="16" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="1133.6" y="974" width="76.8" height="38.4" fill="#dfe8ea" rx="4" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="1133.6" y="1079.6" width="76.8" height="28.8" fill="#dfe8ea" rx="4" stroke="#8d7f69" stroke-width="1.2"/>
+<circle cx="1260.8" cy="906.8" r="9.6" fill="#c77d63" stroke="#8d7f69" stroke-width="1.2"/>
+<circle cx="1260.8" cy="930.8" r="9.6" fill="#6d8b94" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="200" y="710" width="864" height="480" fill="none" stroke="#3b3f4a" stroke-width="8"/>
+<rect x="1064" y="878" width="220.8" height="312" fill="none" stroke="#3b3f4a" stroke-width="8"/>
+<line x1="200" y1="998" x2="1064" y2="998" stroke="#3b3f4a" stroke-width="6" />
+<line x1="416" y1="998" x2="416" y2="1190" stroke="#3b3f4a" stroke-width="6" />
+<line x1="584" y1="998" x2="584" y2="1190" stroke="#3b3f4a" stroke-width="6" />
+<line x1="584" y1="1055.6" x2="1064" y2="1055.6" stroke="#3b3f4a" stroke-width="6" />
+<line x1="728" y1="1055.6" x2="728" y2="1190" stroke="#3b3f4a" stroke-width="6" />
+<line x1="814.4" y1="1055.6" x2="814.4" y2="1190" stroke="#3b3f4a" stroke-width="6" />
+<line x1="939.2" y1="1055.6" x2="939.2" y2="1190" stroke="#3b3f4a" stroke-width="6" />
+<line x1="440" y1="998" x2="564.8" y2="998" stroke="#efe6d6" stroke-width="8" />
+<line x1="670.4" y1="998" x2="776" y2="998" stroke="#f7f0e3" stroke-width="8" />
+<line x1="584" y1="1003.8" x2="584" y2="1049.8" stroke="#efe6d6" stroke-width="8" />
+<line x1="598.4" y1="1055.6" x2="713.6" y2="1055.6" stroke="#ece2cf" stroke-width="8" />
+<line x1="416" y1="1094" x2="416" y2="1050.8" stroke="#efe6d6" stroke-width="8" />
+<line x1="416" y1="1094" x2="372.8" y2="1094" stroke="#7a6a55" stroke-width="2.5" />
+<path d="M372.8 1094A43.2 43.2 0 0 0 416 1050.8" fill="none" stroke="#7a6a55" stroke-width="1.3" stroke-dasharray="4 3"/>
+<line x1="478.4" y1="1190" x2="521.6" y2="1190" stroke="#efe6d6" stroke-width="8" />
+<line x1="478.4" y1="1190" x2="478.4" y2="1146.8" stroke="#7a6a55" stroke-width="2.5" />
+<path d="M478.4 1146.8A43.2 43.2 0 0 0 521.6 1190" fill="none" stroke="#7a6a55" stroke-width="1.3" stroke-dasharray="4 3"/>
+<line x1="749.6" y1="1055.6" x2="792.8" y2="1055.6" stroke="#dbe9ec" stroke-width="8" />
+<line x1="749.6" y1="1055.6" x2="749.6" y2="1098.8" stroke="#7a6a55" stroke-width="2.5" />
+<path d="M749.6 1098.8A43.2 43.2 0 0 1 792.8 1055.6" fill="none" stroke="#7a6a55" stroke-width="1.3" stroke-dasharray="4 3"/>
+<line x1="852.8" y1="1055.6" x2="896" y2="1055.6" stroke="#dbe9ec" stroke-width="8" />
+<line x1="852.8" y1="1055.6" x2="852.8" y2="1098.8" stroke="#7a6a55" stroke-width="2.5" />
+<path d="M852.8 1098.8A43.2 43.2 0 0 1 896 1055.6" fill="none" stroke="#7a6a55" stroke-width="1.3" stroke-dasharray="4 3"/>
+<line x1="977.6" y1="1055.6" x2="1020.8" y2="1055.6" stroke="#eadfd0" stroke-width="8" />
+<line x1="977.6" y1="1055.6" x2="977.6" y2="1098.8" stroke="#7a6a55" stroke-width="2.5" />
+<path d="M977.6 1098.8A43.2 43.2 0 0 1 1020.8 1055.6" fill="none" stroke="#7a6a55" stroke-width="1.3" stroke-dasharray="4 3"/>
+<line x1="1064" y1="1007.6" x2="1064" y2="1050.8" stroke="#dcdad5" stroke-width="8" />
+<line x1="1064" y1="1007.6" x2="1107.2" y2="1007.6" stroke="#7a6a55" stroke-width="2.5" />
+<path d="M1107.2 1007.6A43.2 43.2 0 0 0 1064 1050.8" fill="none" stroke="#7a6a55" stroke-width="1.3" stroke-dasharray="4 3"/>
+<line x1="1064" y1="753.2" x2="1064" y2="796.4" stroke="#f7f0e3" stroke-width="8" />
+<line x1="1064" y1="753.2" x2="1107.2" y2="753.2" stroke="#7a6a55" stroke-width="2.5" />
+<path d="M1107.2 753.2A43.2 43.2 0 0 0 1064 796.4" fill="none" stroke="#7a6a55" stroke-width="1.3" stroke-dasharray="4 3"/>
+<line x1="1092.8" y1="1190" x2="1256" y2="1190" stroke="#ffffff" stroke-width="8" />
+<line x1="1092.8" y1="1190" x2="1256" y2="1190" stroke="#8b8b8b" stroke-width="3" stroke-dasharray="8 5"/>
+<line x1="276.8" y1="710" x2="564.8" y2="710" stroke="#ffffff" stroke-width="7" />
+<line x1="276.8" y1="710" x2="564.8" y2="710" stroke="#5fa3bf" stroke-width="3" />
+<line x1="660.8" y1="710" x2="795.2" y2="710" stroke="#ffffff" stroke-width="7" />
+<line x1="660.8" y1="710" x2="795.2" y2="710" stroke="#5fa3bf" stroke-width="3" />
+<line x1="852.8" y1="710" x2="1035.2" y2="710" stroke="#ffffff" stroke-width="7" />
+<line x1="852.8" y1="710" x2="1035.2" y2="710" stroke="#5fa3bf" stroke-width="3" />
+<line x1="200" y1="806" x2="200" y2="921.2" stroke="#ffffff" stroke-width="7" />
+<line x1="200" y1="806" x2="200" y2="921.2" stroke="#5fa3bf" stroke-width="3" />
+<line x1="200" y1="1055.6" x2="200" y2="1151.6" stroke="#ffffff" stroke-width="7" />
+<line x1="200" y1="1055.6" x2="200" y2="1151.6" stroke="#5fa3bf" stroke-width="3" />
+<line x1="852.8" y1="1190" x2="900.8" y2="1190" stroke="#ffffff" stroke-width="7" />
+<line x1="852.8" y1="1190" x2="900.8" y2="1190" stroke="#5fa3bf" stroke-width="3" />
+<rect x="622.4" y="966.8" width="20.2" height="20.2" fill="#3b3f4a" />
+<text x="612.8" y="952.4" font-size="14" fill="#5c6270" text-anchor="middle">柱子</text>
+<text x="492.8" y="825.2" font-size="24" fill="#23262e" font-weight="700" text-anchor="middle">客廳</text>
+<text x="492.8" y="846.2" font-size="15" fill="#5c6270" text-anchor="middle">落地窗面海</text>
+<text x="492.8" y="865.2" font-size="15" fill="#5c6270" text-anchor="middle">9 × 6 公尺</text>
+<text x="728" y="923.6" font-size="18" fill="#23262e" font-weight="700" text-anchor="middle">餐桌</text>
+<text x="941.6" y="909.2" font-size="21" fill="#23262e" font-weight="700" text-anchor="middle">廚房</text>
+<text x="941.6" y="930.2" font-size="15" fill="#5c6270" text-anchor="middle">中島</text>
+<text x="332" y="1062.8" font-size="19" fill="#23262e" font-weight="700" text-anchor="middle">工作人員室</text>
+<text x="332" y="1083.8" font-size="15" fill="#5c6270" text-anchor="middle">監看螢幕</text>
+<text x="504.8" y="1062.8" font-size="20" fill="#23262e" font-weight="700" text-anchor="middle">玄關</text>
+<text x="504.8" y="1083.8" font-size="15" fill="#5c6270" text-anchor="middle">花與五雙拖鞋</text>
+<text x="776" y="1130" font-size="15" fill="#23262e" font-weight="700" text-anchor="middle">洗手間</text>
+<text x="876.8" y="1130" font-size="16" fill="#23262e" font-weight="700" text-anchor="middle">洗衣間</text>
+<text x="989.6" y="1130" font-size="16" fill="#23262e" font-weight="700" text-anchor="middle">儲藏室</text>
+<text x="1172" y="1058" font-size="20" fill="#23262e" font-weight="700" text-anchor="middle">車庫</text>
+<text x="977.6" y="1032.6" font-size="15" fill="#5c6270" font-weight="400" text-anchor="middle">走廊</text>
+<text x="502.4" y="1221.2" font-size="17" fill="#23262e" font-weight="700" text-anchor="middle">▲ 大門</text>
+</g>
+<text x="60" y="158" font-size="28" fill="#23262e" font-weight="700" text-anchor="start">一樓</text>
+<text x="90" y="1430" font-size="28" fill="#23262e" font-weight="700" text-anchor="start">二樓</text>
+<text x="160" y="1430" font-size="17" fill="#5c6270" font-weight="400" text-anchor="start">上樓後，左手邊三人房、右手邊雙人房；誰住哪一間，由第一天的找鑰匙遊戲決定</text>
+<rect x="90" y="1453.2" width="864" height="76.8" fill="#dcbf96" stroke="#a78556" stroke-width="2"/>
+<text x="522" y="1498.8" font-size="17" fill="#23262e" font-weight="700" text-anchor="middle">陽台（兩間房共用，長 18 公尺）</text>
+<rect x="90" y="1530" width="360" height="220.8" fill="#e3e6f1" />
+<rect x="450" y="1530" width="240" height="220.8" fill="#f7f0e3" />
+<rect x="690" y="1530" width="264" height="220.8" fill="#f3dfd2" />
+<rect x="90" y="1750.8" width="864" height="67.2" fill="#efe6d6" />
+<rect x="90" y="1818" width="192" height="192" fill="#dbe9ec" />
+<rect x="282" y="1818" width="192" height="192" fill="#f3e3e6" />
+<rect x="474" y="1818" width="144" height="192" fill="#ece2cf" />
+<rect x="618" y="1818" width="168" height="192" fill="#dbe9ec" />
+<rect x="786" y="1818" width="168" height="192" fill="#eadfd0" />
+<rect x="116.4" y="1549.2" width="57.6" height="98.4" fill="#fffaf0" rx="8" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="123.6" y="1555" width="43.2" height="21.6" fill="#fff" rx="5" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="241.2" y="1549.2" width="57.6" height="98.4" fill="#fffaf0" rx="8" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="248.4" y="1555" width="43.2" height="21.6" fill="#fff" rx="5" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="366" y="1549.2" width="57.6" height="98.4" fill="#fffaf0" rx="8" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="373.2" y="1555" width="43.2" height="21.6" fill="#fff" rx="5" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="193.2" y="1549.2" width="26.4" height="24" fill="#c9b79c" rx="4" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="318" y="1549.2" width="26.4" height="24" fill="#c9b79c" rx="4" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="699.6" y="1549.2" width="57.6" height="98.4" fill="#fffaf0" rx="8" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="706.8" y="1555" width="43.2" height="21.6" fill="#fff" rx="5" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="886.8" y="1549.2" width="57.6" height="98.4" fill="#fffaf0" rx="8" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="894" y="1555" width="43.2" height="21.6" fill="#fff" rx="5" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="764.4" y="1549.2" width="26.4" height="24" fill="#c9b79c" rx="4" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="853.2" y="1549.2" width="26.4" height="24" fill="#c9b79c" rx="4" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="478.8" y="1539.6" width="182.4" height="36" fill="#c7a9b0" rx="4" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="458.6" y="1602" width="21.6" height="115.2" fill="#b99e78" rx="4" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="536.4" y="1602" width="67.2" height="38.4" fill="#c9b79c" rx="4" stroke="#8d7f69" stroke-width="1.2"/>
+<circle cx="668.4" cy="1602" r="11.5" fill="#f6e3a8" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="104.4" y="1942.8" width="96" height="52.8" fill="#fff" rx="12" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="632.4" y="1942.8" width="96" height="52.8" fill="#fff" rx="12" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="238.8" y="1846.8" width="26.4" height="76.8" fill="#fff" rx="4" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="747.6" y="1846.8" width="26.4" height="76.8" fill="#fff" rx="4" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="301.2" y="1966.8" width="153.6" height="28.8" fill="#fff" rx="4" stroke="#8d7f69" stroke-width="1.2"/>
+<circle cx="325.2" cy="1950" r="8.6" fill="#e7dac3" stroke="#8d7f69" stroke-width="1.2"/>
+<circle cx="363.6" cy="1950" r="8.6" fill="#e7dac3" stroke="#8d7f69" stroke-width="1.2"/>
+<circle cx="402" cy="1950" r="8.6" fill="#e7dac3" stroke="#8d7f69" stroke-width="1.2"/>
+<circle cx="435.6" cy="1950" r="8.6" fill="#e7dac3" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="800.4" y="1957.2" width="23" height="38.4" fill="#bfe3c9" rx="5" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="829.2" y="1957.2" width="23" height="38.4" fill="#f3c3d3" rx="5" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="858" y="1957.2" width="23" height="38.4" fill="#f2dca6" rx="5" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="886.8" y="1957.2" width="23" height="38.4" fill="#bcd4f1" rx="5" stroke="#8d7f69" stroke-width="1.2"/>
+<rect x="915.6" y="1957.2" width="23" height="38.4" fill="#d8caf0" rx="5" stroke="#8d7f69" stroke-width="1.2"/>
+<line x1="481.2" y1="1902" x2="481.2" y2="1993.2" stroke="#9b8d78" stroke-width="1.6" />
+<line x1="495.6" y1="1902" x2="495.6" y2="1993.2" stroke="#9b8d78" stroke-width="1.6" />
+<line x1="510" y1="1902" x2="510" y2="1993.2" stroke="#9b8d78" stroke-width="1.6" />
+<line x1="524.4" y1="1902" x2="524.4" y2="1993.2" stroke="#9b8d78" stroke-width="1.6" />
+<line x1="538.8" y1="1902" x2="538.8" y2="1993.2" stroke="#9b8d78" stroke-width="1.6" />
+<line x1="553.2" y1="1902" x2="553.2" y2="1993.2" stroke="#9b8d78" stroke-width="1.6" />
+<line x1="567.6" y1="1902" x2="567.6" y2="1993.2" stroke="#9b8d78" stroke-width="1.6" />
+<line x1="582" y1="1902" x2="582" y2="1993.2" stroke="#9b8d78" stroke-width="1.6" />
+<line x1="596.4" y1="1902" x2="596.4" y2="1993.2" stroke="#9b8d78" stroke-width="1.6" />
+<line x1="610.8" y1="1902" x2="610.8" y2="1993.2" stroke="#9b8d78" stroke-width="1.6" />
+<path d="M495.6 1947.6H594m-9 -6l9 6l-9 6" fill="none" stroke="#6b5e4b" stroke-width="2"/>
+<text x="546" y="1896" font-size="14" fill="#6b5e4b" text-anchor="middle">上屋頂</text>
+<rect x="90" y="1530" width="864" height="480" fill="none" stroke="#3b3f4a" stroke-width="8"/>
+<line x1="90" y1="1750.8" x2="450" y2="1750.8" stroke="#3b3f4a" stroke-width="6" />
+<line x1="690" y1="1750.8" x2="954" y2="1750.8" stroke="#3b3f4a" stroke-width="6" />
+<line x1="90" y1="1818" x2="954" y2="1818" stroke="#3b3f4a" stroke-width="6" />
+<line x1="450" y1="1530" x2="450" y2="1750.8" stroke="#3b3f4a" stroke-width="6" />
+<line x1="690" y1="1530" x2="690" y2="1750.8" stroke="#3b3f4a" stroke-width="6" />
+<line x1="282" y1="1818" x2="282" y2="2010" stroke="#3b3f4a" stroke-width="6" />
+<line x1="474" y1="1818" x2="474" y2="2010" stroke="#3b3f4a" stroke-width="6" />
+<line x1="618" y1="1818" x2="618" y2="2010" stroke="#3b3f4a" stroke-width="6" />
+<line x1="786" y1="1818" x2="786" y2="2010" stroke="#3b3f4a" stroke-width="6" />
+<line x1="481.2" y1="1818" x2="610.8" y2="1818" stroke="#ece2cf" stroke-width="8" />
+<line x1="387.6" y1="1750.8" x2="430.8" y2="1750.8" stroke="#e3e6f1" stroke-width="8" />
+<line x1="387.6" y1="1750.8" x2="387.6" y2="1707.6" stroke="#7a6a55" stroke-width="2.5" />
+<path d="M387.6 1707.6A43.2 43.2 0 0 0 430.8 1750.8" fill="none" stroke="#7a6a55" stroke-width="1.3" stroke-dasharray="4 3"/>
+<line x1="709.2" y1="1750.8" x2="752.4" y2="1750.8" stroke="#f3dfd2" stroke-width="8" />
+<line x1="709.2" y1="1750.8" x2="709.2" y2="1707.6" stroke="#7a6a55" stroke-width="2.5" />
+<path d="M709.2 1707.6A43.2 43.2 0 0 0 752.4 1750.8" fill="none" stroke="#7a6a55" stroke-width="1.3" stroke-dasharray="4 3"/>
+<line x1="214.8" y1="1818" x2="258" y2="1818" stroke="#dbe9ec" stroke-width="8" />
+<line x1="214.8" y1="1818" x2="214.8" y2="1861.2" stroke="#7a6a55" stroke-width="2.5" />
+<path d="M214.8 1861.2A43.2 43.2 0 0 1 258 1818" fill="none" stroke="#7a6a55" stroke-width="1.3" stroke-dasharray="4 3"/>
+<line x1="354" y1="1818" x2="397.2" y2="1818" stroke="#f3e3e6" stroke-width="8" />
+<line x1="354" y1="1818" x2="354" y2="1861.2" stroke="#7a6a55" stroke-width="2.5" />
+<path d="M354 1861.2A43.2 43.2 0 0 1 397.2 1818" fill="none" stroke="#7a6a55" stroke-width="1.3" stroke-dasharray="4 3"/>
+<line x1="675.6" y1="1818" x2="718.8" y2="1818" stroke="#dbe9ec" stroke-width="8" />
+<line x1="675.6" y1="1818" x2="675.6" y2="1861.2" stroke="#7a6a55" stroke-width="2.5" />
+<path d="M675.6 1861.2A43.2 43.2 0 0 1 718.8 1818" fill="none" stroke="#7a6a55" stroke-width="1.3" stroke-dasharray="4 3"/>
+<line x1="848.4" y1="1818" x2="891.6" y2="1818" stroke="#eadfd0" stroke-width="8" />
+<line x1="848.4" y1="1818" x2="848.4" y2="1861.2" stroke="#7a6a55" stroke-width="2.5" />
+<path d="M848.4 1861.2A43.2 43.2 0 0 1 891.6 1818" fill="none" stroke="#7a6a55" stroke-width="1.3" stroke-dasharray="4 3"/>
+<line x1="181.2" y1="1530" x2="234" y2="1530" stroke="#ffffff" stroke-width="7" />
+<line x1="181.2" y1="1530" x2="234" y2="1530" stroke="#5fa3bf" stroke-width="3" />
+<line x1="306" y1="1530" x2="358.8" y2="1530" stroke="#ffffff" stroke-width="7" />
+<line x1="306" y1="1530" x2="358.8" y2="1530" stroke="#5fa3bf" stroke-width="3" />
+<line x1="483.6" y1="1530" x2="656.4" y2="1530" stroke="#ffffff" stroke-width="7" />
+<line x1="483.6" y1="1530" x2="656.4" y2="1530" stroke="#5fa3bf" stroke-width="3" />
+<line x1="795.6" y1="1530" x2="848.4" y2="1530" stroke="#ffffff" stroke-width="7" />
+<line x1="795.6" y1="1530" x2="848.4" y2="1530" stroke="#5fa3bf" stroke-width="3" />
+<line x1="954" y1="1573.2" x2="954" y2="1659.6" stroke="#ffffff" stroke-width="7" />
+<line x1="954" y1="1573.2" x2="954" y2="1659.6" stroke="#5fa3bf" stroke-width="3" />
+<line x1="90" y1="1866" x2="90" y2="1933.2" stroke="#ffffff" stroke-width="7" />
+<line x1="90" y1="1866" x2="90" y2="1933.2" stroke="#5fa3bf" stroke-width="3" />
+<line x1="330" y1="2010" x2="426" y2="2010" stroke="#ffffff" stroke-width="7" />
+<line x1="330" y1="2010" x2="426" y2="2010" stroke="#5fa3bf" stroke-width="3" />
+<line x1="90" y1="1578" x2="90" y2="1674" stroke="#ffffff" stroke-width="7" />
+<line x1="90" y1="1578" x2="90" y2="1674" stroke="#5fa3bf" stroke-width="3" />
+<text x="258" y="1688.4" font-size="24" fill="#23262e" font-weight="700" text-anchor="middle">三人房</text>
+<text x="258" y="1709.4" font-size="15" fill="#5c6270" text-anchor="middle">三張單人床</text>
+<text x="829.2" y="1688.4" font-size="24" fill="#23262e" font-weight="700" text-anchor="middle">雙人房</text>
+<text x="829.2" y="1709.4" font-size="15" fill="#5c6270" text-anchor="middle">兩張單人床</text>
+<text x="570" y="1688.4" font-size="20" fill="#23262e" font-weight="700" text-anchor="middle">起居角</text>
+<text x="570" y="1709.4" font-size="15" fill="#5c6270" text-anchor="middle">窗邊長椅、書櫃</text>
+<text x="171.6" y="1894.8" font-size="17" fill="#23262e" font-weight="700" text-anchor="middle">浴室 A</text>
+<text x="378" y="1909.2" font-size="17" fill="#23262e" font-weight="700" text-anchor="middle">梳妝間</text>
+<text x="685.2" y="1894.8" font-size="17" fill="#23262e" font-weight="700" text-anchor="middle">浴室 B</text>
+<text x="872.4" y="1909.2" font-size="17" fill="#23262e" font-weight="700" text-anchor="middle">行李間</text>
+<text x="195.6" y="1791.6" font-size="15" fill="#5c6270" font-weight="400" text-anchor="middle">走廊</text>
+<line x1="270" y1="1767.6" x2="822" y2="1767.6" stroke="#c2476f" stroke-width="2.5" stroke-dasharray="10 7"/>
+<line x1="270" y1="1758" x2="270" y2="1777.2" stroke="#c2476f" stroke-width="2.5" />
+<line x1="822" y1="1758" x2="822" y2="1777.2" stroke="#c2476f" stroke-width="2.5" />
+<text x="546" y="1794" font-size="16" fill="#a8325a" font-weight="700" text-anchor="middle">房間中心相距超過 11 公尺</text>
+<text x="1030" y="1430" font-size="28" fill="#23262e" font-weight="700" text-anchor="start">屋頂</text>
+<text x="1030" y="1460" font-size="17" fill="#5c6270" font-weight="400" text-anchor="start">整片面海，有欄杆</text>
+<rect x="1030" y="1560" width="414" height="230" fill="#e2e1dc" stroke="#3b3f4a" stroke-width="3" stroke-dasharray="3 5"/>
+<rect x="1214" y="1725.6" width="69" height="64.4" fill="#c8c3b8" stroke="#3b3f4a" stroke-width="3"/>
+<text x="1248.5" y="1763.5" font-size="15" fill="#23262e" font-weight="700" text-anchor="middle">樓梯</text>
+<circle cx="1375" cy="1734.8" r="34.5" fill="#b9c6cc" stroke="#3b3f4a" stroke-width="2"/>
+<text x="1375" y="1740.5" font-size="15" fill="#23262e" font-weight="700" text-anchor="middle">水塔</text>
+<line x1="1064.5" y1="1709.5" x2="1064.5" y2="1776.2" stroke="#8b8b8b" stroke-width="2" />
+<line x1="1168" y1="1709.5" x2="1168" y2="1776.2" stroke="#8b8b8b" stroke-width="2" />
+<line x1="1064.5" y1="1725.6" x2="1168" y2="1725.6" stroke="#8b8b8b" stroke-width="1.5" />
+<line x1="1064.5" y1="1755.5" x2="1168" y2="1755.5" stroke="#8b8b8b" stroke-width="1.5" />
+<text x="1116.3" y="1783.1" font-size="14" fill="#5c6270" font-weight="400" text-anchor="middle">曬衣繩</text>
+<circle cx="1237" cy="1633.6" r="43.7" fill="#f2dca6" stroke="#c39a3d" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="1237" y="1631.3" font-size="16" fill="#23262e" font-weight="700" text-anchor="middle">康琪</text>
+<text x="1237" y="1652" font-size="14" fill="#23262e" font-weight="700" text-anchor="middle">練舞處</text>
+<line x1="90" y1="2068" x2="130" y2="2068" stroke="#c2476f" stroke-width="3" stroke-dasharray="10 7"/>
+<text x="142" y="2074" font-size="18" fill="#23262e" font-weight="400" text-anchor="start">心鈴的範圍是 10 公尺，所以待在各自房間時，鈴只會為室友響。</text>
+<path d="M90 2126H330M90 2118v16M330 2118v16" stroke="#23262e" stroke-width="2.5" fill="none"/>
+<text x="344" y="2132" font-size="17" fill="#5c6270" font-weight="400" text-anchor="start">5 公尺（一、二樓同比例，屋頂另縮小）</text>
+<text x="1030" y="1870" font-size="20" fill="#23262e" font-weight="700" text-anchor="start">面積</text>
+<text x="1030" y="1902" font-size="17" fill="#5c6270" font-weight="400" text-anchor="start">三人房：7.5 × 4.6 公尺，約 10 坪</text>
+<text x="1030" y="1930" font-size="17" fill="#5c6270" font-weight="400" text-anchor="start">雙人房：5.5 × 4.6 公尺，約 7.5 坪</text>
+<text x="1030" y="1958" font-size="17" fill="#5c6270" font-weight="400" text-anchor="start">客廳＋餐桌＋廚房：18 × 6 公尺，全部打通</text>
+<text x="1030" y="1986" font-size="17" fill="#5c6270" font-weight="400" text-anchor="start">工作人員室：18 m²</text>
+</svg>

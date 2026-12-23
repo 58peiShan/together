@@ -3,8 +3,11 @@ import { isPose } from './silhouettes';
 
 export interface Line { who: string; text: string; phone?: boolean }
 export interface Stage { group: boolean; cast: { id: Id; pose: Pose }[]; focus: Id | null }
+/** 劇本大改、舊進度接不上時加一 */
+export const VERSION = 2;
+
 export interface Snapshot {
-  version: 1;
+  version: typeof VERSION;
   pov: Id;
   ink: string;
   line: Line;
@@ -27,7 +30,7 @@ const SETTINGS = 'fourteenth-night:settings';
 function valid(value: unknown): value is Snapshot {
   if (!value || typeof value !== 'object') return false;
   const s = value as Partial<Snapshot>;
-  return s.version === 1 && typeof s.pov === 'string' && isId(s.pov) && typeof s.ink === 'string'
+  return s.version === VERSION && typeof s.pov === 'string' && isId(s.pov) && typeof s.ink === 'string'
     && typeof s.day === 'number' && typeof s.phase === 'string' && typeof s.bg === 'string' && typeof s.time === 'number'
     && !!s.line && typeof s.line.text === 'string' && typeof s.line.who === 'string'
     && !!s.stage && Array.isArray(s.stage.cast) && s.stage.cast.every(c => c && isId(c.id) && isPose(c.pose))
@@ -39,6 +42,14 @@ export function read(slot: Slot): Snapshot | null {
     const value: unknown = JSON.parse(localStorage.getItem(key(slot)) ?? 'null');
     return valid(value) ? value : null;
   } catch { return null; }
+}
+
+/** 這一格是不是舊版劇本的存檔 */
+export function outdated(slot: Slot): boolean {
+  try {
+    const version = (JSON.parse(localStorage.getItem(key(slot)) ?? 'null') as { version?: unknown } | null)?.version;
+    return typeof version === 'number' && version < VERSION;
+  } catch { return false; }
 }
 
 /** 回傳是否成功（無痕模式或空間不足時會失敗） */
