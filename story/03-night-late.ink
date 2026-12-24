@@ -3,7 +3,7 @@
 ~ to_rooms()
 # phone # clear # phase:夜晚 # bg:night
 十一點，大家各自回房。手機震了一下：「今晚，妳的心鈴為誰而響？請附上一則匿名簡訊。」
-+ {pov != "hyun"} [裴現 #who:hyun]
++ {pov != "hyun"} [柱現 #who:hyun]
     ~ send("hyun")
     { pov == "suyoung":
         { day:

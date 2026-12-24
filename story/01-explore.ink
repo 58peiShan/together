@@ -40,7 +40,7 @@ VAR on_meet = -> nobody
     ~ loc_lin = p
 }
 
-// 依序：裴現、康琪、孫完、秀英、琳
+// 依序：柱現、康琪、孫完、秀英、琳
 === function places(a, b, c, d, e) ===
 ~ loc_hyun = a
 ~ loc_kangki = b
@@ -116,7 +116,7 @@ VAR on_meet = -> nobody
 === function duo() ===
 ~ temp s = ""
 { room_hyun == "room2":
-    ~ s = join(s, "裴現")
+    ~ s = join(s, "柱現")
 }
 { room_kangki == "room2":
     ~ s = join(s, "康琪")
@@ -215,7 +215,7 @@ VAR on_meet = -> nobody
 === function arrive(p) ===
 ~ temp who = who_at(p)
 { who == "" && pov == "hyun":
-    // 裴現的探索文字另外寫在 35-hyun-shared.ink；先記住原本要去的事件
+    // 柱現的探索文字另外寫在 35-hyun-shared.ink；先記住原本要去的事件
     ~ meet_next = on_meet
     ~ on_meet = -> hy_explore
     ~ return "look"

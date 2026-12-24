@@ -335,7 +335,7 @@ function renderExplore() {
       return;
     }
     const { name, note } = PLACES[place], people = peopleAt(w, place).filter(id => id !== pov);
-    const title = el('p', 'go-title', people.length ? `${name}・${names(people, pov)}在這裡` : name);
+    const title = el('p', 'go-title', people.length ? `${name}・這裡有${names(people, pov)}` : name);
     const more = target < 0 ? closedReason(place, day, word('seen').split(' ').includes(place), num('slots') <= 0)
       : people.length ? '去找她的話，剩下的時間都會和她一起過。' : note;
     info.replaceChildren(title, el('p', '', more));
@@ -397,7 +397,7 @@ function mapSheet(body: HTMLElement) {
   const onPick = (place: string | null) => {
     if (!place) { info.replaceChildren(el('p', '', w.on ? '點一個空間，看看那裡的樣子。' : '熄燈以後，地圖就不再更新位置了。')); return; }
     const people = peopleAt(w, place), live = residents(w, place);
-    info.replaceChildren(el('p', 'go-title', people.length ? `${PLACES[place].name}・${names(people, pov)}在這裡` : PLACES[place].name),
+    info.replaceChildren(el('p', 'go-title', people.length ? `${PLACES[place].name}・這裡有${names(people, pov)}` : PLACES[place].name),
       el('p', '', PLACES[place].note + (live.length ? `住：${names(live, pov)}。` : '')));
   };
   onPick(null);

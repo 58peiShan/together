@@ -115,7 +115,7 @@ export function houseMap(w: Where, { open, onPick }: HouseOptions): HTMLElement 
       cell.style.gridArea = key;
       cell.dataset.place = key;
       cell.setAttribute('aria-pressed', 'false');
-      cell.setAttribute('aria-label', `${item.name}${people.length ? `，${names(people, w.me)}在這裡` : ''}`);
+      cell.setAttribute('aria-label', `${item.name}${people.length ? `，這裡有${names(people, w.me)}` : ''}`);
       if (key === 'staff' || (open && !open.has(key))) cell.classList.add('shut');
       const label = document.createElement('span');
       label.textContent = item.label ?? item.name;
