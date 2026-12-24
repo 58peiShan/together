@@ -1,7 +1,7 @@
 import './style.css';
 import { Story } from 'inkjs';
 import storyJson from 'virtual:story';
-import { CHARACTERS, IDS, byKey, isId, rename, type Id, type Pose } from './characters';
+import { CHARACTERS, EXTRAS, IDS, byKey, isId, rename, type Id, type Pose } from './characters';
 import { PLACES, closedReason, face, houseMap, names, peopleAt, residents, type Where } from './house';
 import { avatar, portrait } from './silhouettes';
 import { moon, scene } from './scenes';
@@ -88,6 +88,14 @@ function load(data: Snapshot): boolean {
   try { next.state.LoadJson(data.ink); } catch { return false; }
   story = next;
   ({ pov, line, stage, bg, day, phase, ended, log } = structuredClone(data));
+  // 試玩版停在第四天結束的進度，直接接第五天
+  if (ended && day < LAST_DAY) {
+    ended = false;
+    story.ChoosePathString(`${pov}_d${day + 1}`);
+    showGame();
+    advance(true);
+    return true;
+  }
   showGame();
   render();
   return true;
@@ -150,7 +158,7 @@ function advance(force = false) {
     const spoken = text.match(/^([^「：]{1,4})：(「[\s\S]*)$/);
     const who = spoken?.[1] ?? '';
     const id = byKey(who);
-    if (spoken && (id || who === '我' || who === '製作人')) {
+    if (spoken && (id || EXTRAS.includes(who))) {
       line = { who, text: spoken[2] };
       if (id && id !== pov) {
         const present = stage.cast.find(c => c.id === id);
@@ -269,6 +277,20 @@ function render() {
   ui.panel.scrollTop = 0;
 }
 
+/** 劇本裡扣分的選項多半寫在最後，畫面上打散順序；同一題每次順序相同。指名的選項維持原順序 */
+function mixed(choices: { text: string; tags?: string[] | null }[]): number[] {
+  const order = choices.map((_, i) => i);
+  if (choices.some(c => c.tags?.length)) return order;
+  let seed = 7;
+  for (const char of choices.map(c => c.text).join('')) seed = (seed * 31 + char.codePointAt(0)!) % 1000003;
+  for (let i = order.length - 1; i > 0; i--) {
+    seed = (seed * 7919 + 13) % 1000003;
+    const j = seed % (i + 1);
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return order;
+}
+
 function renderChoices() {
   const choices = story!.canContinue ? [] : story!.currentChoices;
   ui.next.hidden = choices.length > 0;
@@ -278,7 +300,8 @@ function renderChoices() {
   ui.map.hidden = !exploring;
   if (exploring) { renderExplore(); return; }
   ui.map.replaceChildren();
-  const nodes = choices.map((choice, i) => {
+  const nodes = mixed(choices).map(i => {
+    const choice = choices[i];
     const node = button('', 'choice', () => choose(i));
     const who = choice.tags?.find(t => t.startsWith('who:'))?.slice(4).trim() ?? '';
     if (isId(who)) {
@@ -568,7 +591,7 @@ function showTitle() {
   }
   if (outdated('auto')) actions.append(el('p', 'title-note', '劇本改版了，之前的進度無法接續，請重新開始。'));
   actions.append(button('新的開始', auto ? 'secondary' : 'primary', showSelect), button('讀取與設定', 'secondary', () => openSheet('menu')));
-  root.append(art('title-scene', scene('night', 0, 'YMin')), words, actions, el('p', 'credit', '試玩版・第 1–4 天。人物與情節皆為虛構。'));
+  root.append(art('title-scene', scene('night', 0, 'YMin')), words, actions, el('p', 'credit', '目前開放兩位主角。人物與情節皆為虛構。'));
   app.replaceChildren(root);
 }
 
@@ -593,10 +616,33 @@ function showSelect() {
   scrollTo(0, 0);
 }
 
+/** 沒有走到最好的結局時，給一句下次可以怎麼做的提示 */
+const ENDINGS_HINT: Record<string, string> = {
+  hand: '想看滿月的結局，第十二天關掉攝影機的那一小時，要接住她說的秘密。',
+  other: '她的心會往陪著她的人那裡去。自由時間多去找她，約會也選她。',
+  missed: '自由時間和約會多選同一個人，她才會放心走向妳。',
+  chaos: '白天約了一個人，晚上卻寫給另一個人，最後都會被攤開來看。',
+};
+
+/** 結局代號對應的標題與說明；她是玩家最後走向的人 */
+function endingText(kind: string, her: string): [string, string] {
+  switch (kind) {
+    case 'true': return ['滿月', `妳和${her}，在半路上碰到了彼此。`];
+    case 'hand': return ['牽手', `妳牽到了${her}的手。還有一些話，可以之後慢慢說。`];
+    case 'other': return ['她走向別人', `妳走到了${her}的燈籠前，她已經往另一個方向去了。`];
+    case 'missed': return ['錯過', `妳走到了${her}面前。那一晚，她沒有動身。`];
+    case 'chaos': return ['修羅場', '每一則簡訊都送到了，沒有一則說完整。'];
+    default: return ['一個人的月亮', '妳留在自己的燈籠旁邊，然後一個人回家。'];
+  }
+}
+
 function showEnding() {
   const root = el('main', 'ending');
-  const ranked = [...others()].sort((a, b) => num(`h_${b}`) - num(`h_${a}`));
-  root.append(art('ending-moon', moon(day, 88)), el('h1', '', '第四天的月亮'), el('p', 'ending-lead', `試玩版到這裡。這四天，${CHARACTERS[pov].name}留下的是：`));
+  const kind = word('ending'), chosen = word('end_who');
+  const [title, lead] = endingText(kind, isId(chosen) ? CHARACTERS[chosen].name : '她');
+  const rank = (id: Id) => (id === chosen && kind !== 'alone' ? 1000 : 0) + num(`h_${id}`);
+  const ranked = [...others()].sort((a, b) => rank(b) - rank(a));
+  root.append(art('ending-moon', moon(day, 88)), el('p', 'ending-kind', `${CHARACTERS[pov].name}的結局`), el('h1', '', title), el('p', 'ending-lead', lead));
   for (const id of ranked) {
     const h = num(`h_${id}`), o = num(`o_${id}`), rival = String(story!.variablesState[`p_${id}`] ?? '');
     const row = el('div', 'mood');
@@ -612,6 +658,7 @@ function showEnding() {
   const actions = el('div', 'title-actions');
   actions.append(button('換一個人再玩一次', 'primary', showSelect), button('回到標題', 'secondary', showTitle));
   root.append(actions);
+  if (ENDINGS_HINT[kind]) root.insertBefore(el('p', 'note', ENDINGS_HINT[kind]), actions);
   app.replaceChildren(root);
   scrollTo(0, 0);
 }

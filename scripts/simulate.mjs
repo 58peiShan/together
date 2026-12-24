@@ -7,10 +7,11 @@ const [, , who = 'all', runsArg = '300', focusArg = '80'] = process.argv;
 const POVS = who === 'all' ? ['suyoung', 'lin'] : [who];
 const RUNS = Number(runsArg), FOCUS = Number(focusArg);
 const NAMES = { hyun: '裴現', kangki: '康琪', wan: '孫完', suyoung: '秀英', lin: '琳' };
-const SPEAKERS = new Set([...Object.values(NAMES), '我', '製作人']);
+const SPEAKERS = new Set([...Object.values(NAMES), '我', '製作人', '智友', '經紀人', '隨身聽']);
+const ENDINGS = { true: '滿月', hand: '牽手', other: '她走向別人', missed: '錯過', alone: '獨自離開', chaos: '修羅場' };
 const POSES = new Set(['normal', 'happy', 'shy', 'hurt']);
-const BGS = new Set(['house', 'living', 'kitchen', 'entrance', 'laundry', 'storage', 'garage', 'back', 'deck', 'garden', 'beach', 'room2', 'room3', 'lounge', 'balcony', 'roof', 'night', 'field', 'studio', 'radio', 'pier', 'shelter']);
-const TIMES = new Set(['dawn', 'dusk', 'night', 'rain', 'storm']);
+const BGS = new Set(['house', 'living', 'kitchen', 'entrance', 'laundry', 'storage', 'garage', 'back', 'deck', 'garden', 'beach', 'room2', 'room3', 'lounge', 'balcony', 'roof', 'night', 'field', 'studio', 'radio', 'pier', 'shelter', 'market', 'greenhouse', 'inn', 'lighthouse', 'lanterns', 'unlit', 'arcade', 'airport', 'shop', 'theater', 'set']);
+const TIMES = new Set(['day', 'dawn', 'dusk', 'night', 'rain', 'storm']);
 const PLACES = new Set(['living', 'kitchen', 'entrance', 'laundry', 'storage', 'garage', 'back', 'deck', 'garden', 'beach', 'room3', 'lounge', 'room2', 'balcony', 'roof']);
 
 const { json, warnings } = compileStory();
@@ -53,13 +54,13 @@ function play(pov, pick) {
   while (true) {
     while (story.canContinue) {
       const line = story.Continue().trim();
-      if (++steps > 2000) throw new Error('無法結束：' + line);
+      if (++steps > 4000) throw new Error('無法結束：' + line);
       for (const tag of story.currentTags) { checkTag(tag, line); if (tag === 'end') ended = true; }
       chars += line.length;
       if (line.length > 90) problems.add(`過長（${line.length}）：${line}`);
       checkPlaces(line);
       const speaker = line.match(/^([^「：]{1,6})：「/)?.[1];
-      if (speaker && !SPEAKERS.has(speaker) && !/^我|字$/.test(speaker)) problems.add(`未知說話者：${line}`);
+      if (speaker && !SPEAKERS.has(speaker) && !/^我|字$|說$|問我$/.test(speaker)) problems.add(`未知說話者：${line}`);
       if (speaker === NAMES[pov]) problems.add(`扮演者應寫「我」：${line}`);
     }
     const choices = story.currentChoices;
@@ -75,26 +76,34 @@ function play(pov, pick) {
   }
   if (!ended) problems.add(`${pov} 沒有走到結尾`);
   const v = story.variablesState;
+  if (v.day !== 14 || !ENDINGS[v.ending]) problems.add(`${pov} 結局不正確：第 ${v.day} 天「${v.ending}」`);
   const stats = Object.fromEntries(Object.keys(NAMES).filter(i => i !== pov).map(i => [i, { h: v['h_' + i], t: v['t_' + i], o: v['o_' + i] }]));
-  return { stats, chars, flirt: v.flirt };
+  return { stats, chars, flirt: v.flirt, ending: v.ending, who: v.end_who };
 }
 
 const random = choices => Math.floor(Math.random() * choices.length);
-// 專攻：有指名選項時選她，探索時直接去找她，其餘隨機
-const focus = id => (choices, state) => {
+// 會看對方反應的玩家：劇本裡扣分的選項寫在第三個，偶爾才會選錯
+const careful = choices => (Math.random() < 0.12 ? choices.length - 1 : Math.floor(Math.random() * Math.min(2, choices.length)));
+// 專攻：有指名選項時選她，探索時直接去找她，其餘依 rest 的方式選
+const focus = (id, rest) => (choices, state) => {
   const i = choices.findIndex(c => c.tags?.includes('who:' + id) || c.tags?.includes('go:' + state['loc_' + id]));
-  return i >= 0 ? i : random(choices);
+  return i >= 0 ? i : rest(choices);
 };
+const tally = runs => Object.entries(ENDINGS).map(([k, name]) => [name, runs.filter(r => r.ending === k).length]).filter(([, n]) => n).map(([name, n]) => `${name} ${Math.round(n / runs.length * 100)}%`).join('、');
 const avg = list => (list.reduce((a, b) => a + b, 0) / list.length).toFixed(1);
 
 for (const pov of POVS) {
   const runs = Array.from({ length: RUNS }, () => play(pov, random));
   console.log(`\n${NAMES[pov]}線：隨機 ${RUNS} 次，單次約 ${avg(runs.map(r => r.chars))} 字，曖昧度平均 ${avg(runs.map(r => r.flirt))}`);
+  console.log(`  隨機玩的結局：${tally(runs)}`);
   for (const id of Object.keys(NAMES).filter(i => i !== pov)) {
-    const f = Array.from({ length: FOCUS }, () => play(pov, focus(id)).stats[id]);
+    const all = Array.from({ length: FOCUS }, () => play(pov, focus(id, careful)));
+    const loose = Array.from({ length: FOCUS }, () => play(pov, focus(id, random)));
+    const f = all.map(r => r.stats[id]);
     const h = f.map(s => s.h);
     console.log(`  專攻${NAMES[id]}：心動 平均 ${avg(h)}（${Math.min(...h)}–${Math.max(...h)}）、信任 ${avg(f.map(s => s.t))}、對他人 ${avg(f.map(s => s.o))}`
       + `｜隨機玩：心動 ${avg(runs.map(r => r.stats[id].h))}、對他人 ${avg(runs.map(r => r.stats[id].o))}`);
+    console.log(`    結局：用心選 ${tally(all)}｜亂選 ${tally(loose)}`);
   }
 }
 if (problems.size) {

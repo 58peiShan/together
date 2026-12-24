@@ -196,7 +196,7 @@ VAR on_meet = -> nobody
 - 2:
     ~ closed = "back"
 }
-{ closed ? p:
+{ day <= 4 && closed ? p:
     ~ return false
 }
 ~ return true
@@ -211,6 +211,21 @@ VAR on_meet = -> nobody
 ~ return open_place(p)
 
 // 呼叫前先設定大家的位置與 on_meet，再 -> explore_start
+// 第 5 天以後沒有人在時走 explore_late。explore 與 look 的步驟數不可增減，否則試玩版的存檔會接不上
+=== function arrive(p) ===
+~ temp who = who_at(p)
+{ who == "" && day > 4:
+    ~ return "nobody"
+}
+~ return who
+
+=== explore_late ===
+~ here_who = ""
+~ slots = slots - 1
+~ seen = seen + " " + here
+-> look_late ->
+-> explore
+
 === explore_start ===
 ~ slots = 3
 ~ seen = ""
@@ -263,8 +278,11 @@ VAR on_meet = -> nobody
 + {can_go("roof")} [屋頂 #go:roof]
     ~ here = "roof"
 - ~ put(pov, here)
-~ here_who = who_at(here)
+~ here_who = arrive(here)
 { here_who != "":
+    { here_who == "nobody":
+        -> explore_late
+    }
     -> on_meet
 }
 ~ slots = slots - 1

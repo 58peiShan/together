@@ -52,6 +52,7 @@ export function closedReason(place: string, day: number, seen: boolean, late: bo
   if (seen) return '剛剛已經去過了。';
   if (day === 3 && ['beach', 'garden', 'deck', 'roof'].includes(place)) return '雨太大了，今天不能到外面。';
   if (place === 'room2' || place === 'room3') return day === 1 ? '房間還沒有分，門是鎖著的。' : '這是別人的房間，現在沒有人在。';
+  if (day > 4) return late ? '沒有人在，時間也不夠了。' : '現在不方便過去。';
   if (day === 1 && place === 'kitchen') return '大家剛剛都在這裡，沒有看到鑰匙。';
   if (day === 1 && place === 'beach') return '鑰匙藏在房子裡，不用跑到沙灘。';
   if (place === 'back') return day === 1 ? '屋簷下空空的，藏不住東西。' : '外面沒有燈，太暗了。';

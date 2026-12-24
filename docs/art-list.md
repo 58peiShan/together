@@ -1,6 +1,6 @@
 # 《第十四夜》圖片生成清單
 
-這份清單給負責生圖的人或模型使用，涵蓋試玩版（第 1–4 天）需要的 57 張圖：人物 20 張、場景 33 張、封面與圖示 4 張。第 5 天以後和結局的圖，等劇情定稿再補。
+這份清單給負責生圖的人或模型使用，涵蓋秀英線與金琳線全部 14 天需要的 72 張圖：人物 20 張、場景 48 張、封面與圖示 4 張。其他三位主角的劇情寫完後，可能會再補少量場景。
 
 人物外型以 `characters.md` 為準；兩份文件不一致時，照 `characters.md`。
 
@@ -21,8 +21,8 @@
 | 1 | `suyoung-normal`、`lin-normal`、`living` | 確認人物和場景放在一起協調 |
 | 2 | 其餘三人的 `normal` | 五人並排，確認只看輪廓就分得出來 |
 | 3 | 每人的 `happy`、`shy`、`hurt` | 用該角色的 `normal` 當參考圖，保持同一個人 |
-| 4 | 其餘主要場景（24 張） | 每個空間先有一張 |
-| 5 | 時段變化（8 張） | 用同一空間的主要場景當參考圖，鏡頭和家具不變 |
+| 4 | 其餘主要場景（34 張） | 每個空間先有一張 |
+| 5 | 時段變化（13 張） | 用同一空間的主要場景當參考圖，鏡頭和家具不變 |
 | 6 | 封面與圖示 | 用五人的 `normal` 當參考圖 |
 
 ## 一、人物（20 張）
@@ -121,7 +121,7 @@ Korean woman, adult, 32 years old. Single high top-knot bun with a few loose str
 | `kangki-shy` | 抓住衣角 | `One hand clutching the hem of her T-shirt, the other arm at her side, head turned down.` |
 | `kangki-hurt` | 低頭整理袖口 | `Head bowed, quietly adjusting one sleeve cuff with the other hand, shoulders low.` |
 
-## 二、場景（33 張）
+## 二、場景（48 張）
 
 ### 規格
 
@@ -178,10 +178,12 @@ Background illustration for a visual novel, flat cut-paper style with large simp
 |---|---|---|
 | `house` | 小屋外觀，下午。開場 | `A small white two-storey house with a flat roof on the right, a clothesline with white sheets and a water tank on the roof, a garage shutter beside the front door, a gravel forecourt in the foreground, low black volcanic-stone walls, the sea on the left, clear afternoon sky.` |
 | `deck` | 木平台，傍晚。找鑰匙 | `Wooden deck in front of the house at dusk, facing the sea: folding chairs at both sides, a lawn, a low black volcanic-stone wall and a seawall beyond, pink and violet sky.` |
+| `deck-day` | 木平台，白天。寫信、熟人來訪 | `The same deck in clear daylight: blue sky, calm bright sea, green lawn.` |
 | `deck-night` | 木平台，晚上 | `The same deck at night: a starry sky with an empty area at the upper right, warm light from the house behind the camera.` |
 | `garden` | 院子，晚上。裴現包紮小花 | `Back garden at night: a low black volcanic-stone wall across the back, the dark sea behind it, grass, a small cluster of wildflowers in the far right corner, dim light from an upstairs window.` |
 | `garden-dusk` | 院子，傍晚 | `The same garden at dusk: the grass bending in the wind, pink and violet sky.` |
 | `back` | 後門屋簷，下雨。等流浪狗、和小太陽視訊 | `Under a small wooden eave outside a kitchen back door on a rainy day: rain falling like a bead curtain from the edge of the eave, a wet lawn and a low black stone wall beyond, a small bowl of dry dog food on the step at the right.` |
+| `back-night` | 後門屋簷，晚上，沒有下雨。餵狗、聊天 | `The same back door eave on a dry clear night: no rain, one small warm lamp under the eave, a dark lawn, the low black stone wall and the sea beyond, a small bowl on the step at the right.` |
 | `night` | 夜晚的海。每晚收簡訊 | `Night view of the calm sea from the house: starry sky with an empty area at the upper right, dark headland in the foreground, a few soft reflections on the water.` |
 
 ### 海邊與約會地點
@@ -190,11 +192,36 @@ Background illustration for a visual novel, flat cut-paper style with large simp
 |---|---|---|
 | `beach` | 沙灘，晚飯後。撿貝殼、等流浪狗 | `Quiet beach at late dusk: a concrete seawall on one side, a perfectly flat sea, the last pink and violet light on the horizon, a few small shells on the sand.` |
 | `beach-dawn` | 沙灘，日出。琳練習回頭 | `The same beach at dawn: a pale pink sky, very small waves, a concrete seawall on one side, soft fresh light.` |
+| `beach-day` | 沙灘，白天退潮。第二次約會 | `The same beach at low tide in bright daylight: a wide stretch of wet shining sand, blue sky, very small waves far out, a concrete seawall on one side.` |
+| `beach-night` | 沙灘，晚上。半夜談心 | `The same beach at night with no lamps: dark blue-grey sand, black sea, thin white lines where the waves break, a starry sky with an empty area at the upper right.` |
 | `pier` | 碼頭，晴天。和琳約會 | `A small concrete village pier reaching straight into the sea at midday: a deep blue sky without a single cloud, a few small fishing boats tied up on both sides, a picnic basket and a closed violet umbrella at one side.` |
 | `field` | 芒草坡，白天。和裴現約會 | `A hillside covered in silver-white pampas grass moving in the wind, a narrow path through the middle, one small distant tree, pale autumn sky.` |
 | `studio` | 老活動中心，白天。和康琪約會 | `Old village community hall used as a dance room: worn wooden floor, a large wall mirror reflecting only the empty room, one wooden chair at the side, warm daylight from high windows.` |
 | `radio` | 社區電台，白天。和孫完約會 | `Tiny community radio booth: sound-absorbing panels, a desk with a microphone and a small fader mixer, two chairs, a red light glowing on the wall, a round wall clock with a completely blank face.` |
 | `shelter` | 動物收容所，白天。和秀英約會 | `Clean modest animal shelter corridor: kennels along both sides, a wet concrete floor, a hose and rubber gloves at one side, a few dogs resting quietly as simple shapes, soft morning light.` |
+
+### 市集、第二次約會與小島（第 6–11 天）
+
+| 檔名 | 用在哪裡 | 英文描述 |
+|---|---|---|
+| `market` | 村子市集，白天。第 6 天擺攤 | `Small village weekend market on a narrow road near the sea: blue, white and coral cloth awnings over wooden stalls on both sides, a string of small plain pennants above, crates of tangerines on the left stall, buckets of flowers on the right stall, a strip of sea in the distance, an open sandy path in the middle.` |
+| `greenhouse` | 溫室，白天。和裴現第二次約會 | `Inside a bright glass greenhouse: white frames and a peaked glass roof, half-open camellias in red, white and pink on both sides, a pale path running straight through the middle, soft humid light.` |
+| `arcade` | 遊樂場。和康琪約會（金琳線） | `Small old-fashioned arcade room with pink tube lights: a dance machine with floor arrows on the left, a claw machine full of round plush toys on the right, dark purple carpet with a star pattern, all screens showing only plain color shapes.` |
+| `lighthouse` | 小島燈塔，白天。第 11 天 | `A white lighthouse with a small red roof standing on the right side, black volcanic rocks and sea behind it, windswept grass in front, a wooden railing on the left hung with many small blank wooden plaques.` |
+| `inn` | 小島民宿房間，晚上。第 11 天過夜 | `Small old island guesthouse room at night: thin wooden plank wall on the right, folded floor bedding stacked on the left, a low cabinet with a warm lamp, a small window on the left showing a dark sea and the leaves of a tangerine tree with a few fruits, empty sky in the window.` |
+
+### 最後一夜與結局
+
+`lanterns` 和 `unlit` 會在劇情中直接切換，除了燈亮或不亮，兩張必須完全一樣。
+
+| 檔名 | 用在哪裡 | 英文描述 |
+|---|---|---|
+| `lanterns` | 沙灘，最後一夜。燈籠亮著 | `Night beach seen from above the seawall: five paper lanterns standing on the sand in a gentle curve along the waterline, evenly and widely spaced, each glowing warm, the middle one farthest away, a calm dark sea, a starry sky with an empty area in the upper middle.` |
+| `unlit` | 同一片沙灘，燈全部熄滅 | `Exactly the same beach and the same five lanterns, all of them switched off and seen only as dark shapes, cool pale moonlight on the sand, no moon visible.` |
+| `shop` | 裴現的花店，早上。秀英線結局 | `Small flower shop early in the morning: a half-raised metal shutter at the entrance in the middle with soft light coming in underneath, shelves of fresh flowers in simple pots on both sides, wooden counters at the left and right, cool fresh light.` |
+| `theater` | 劇場，晚上。康琪的演出 | `Theater stage seen from the front rows: deep red curtains on both sides and along the top, one soft spotlight on an empty wooden stage, the backs of dark empty seats at the bottom.` |
+| `airport` | 機場，白天。秀英和琳的結局 | `Bright airport departure hall: a wide window with a large plain white airplane outside, rows of blue-grey seats at the left and right, a dark information board above showing only simple color bars, pale shiny floor.` |
+| `set` | 國外片場，下雪的夜晚。金琳線結局 | `Outside a film studio building on a snowy night: a large studio light on a tripod on the left shining across falling snow, a grey building with a warm lit doorway on the right, snow-covered ground, distant city windows.` |
 
 `radio` 的時鐘在劇情裡停在 11:59，指針由程式畫上去，所以鐘面要留空。
 
@@ -222,4 +249,5 @@ Background illustration for a visual novel, flat cut-paper style with large simp
 - 臉上沒有五官，手指數量正常，代表物沒有消失或換邊得很突兀。
 - 把人物放到最亮（`living`）和最暗（`night`）的場景上，都看得清楚。
 - `room2` 剛好兩張單人床、`room3` 剛好三張，沒有雙人床。
+- `lanterns` 和 `unlit` 疊在一起，燈籠、海岸線和地平線的位置完全相同。
 - 場景裡沒有月亮、文字和人物（`title-portrait`、`title-landscape`、`share` 的五人除外）。

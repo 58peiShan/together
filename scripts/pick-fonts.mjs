@@ -9,7 +9,9 @@ const from = path.join(root, 'node_modules/@fontsource/noto-serif-tc');
 
 const text = '第十四夜天0123456789 妳是誰？平面圖目前的關係對話回顧選單的月亮製作人我'
   + '裴現康琪孫完秀英朴秀英琳金琳'
-  + '一二三五六七八九';
+  + '一二三五六七八九'
+  + '智友經紀人隨身聽'
+  + '滿月牽手她走向別人錯過修羅場一個人的月亮';
 const codes = [...new Set(text)].map(c => c.codePointAt(0));
 
 const inRange = (code, range) => range.split(',').some(part => {

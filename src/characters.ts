@@ -23,6 +23,9 @@ export const CHARACTERS: Record<Id, Character> = {
   lin: { key: '琳', name: '琳', full: '金琳', age: 27, job: '演員', color: '#A585DC', line: '等著小說般的戀愛，枕頭下藏著一份合約。', playable: true },
 };
 
+/** 五位嘉賓以外，也有名牌的說話者 */
+export const EXTRAS = ['我', '製作人', '智友', '經紀人', '隨身聽'];
+
 export const isId = (value: string): value is Id => (IDS as readonly string[]).includes(value);
 
 const renames = IDS.map(id => CHARACTERS[id]).filter(c => c.key !== c.name);
