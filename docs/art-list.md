@@ -1,6 +1,6 @@
 # 《第十四夜》圖片生成清單
 
-這份清單給負責生圖的人或模型使用，涵蓋秀英線與金琳線全部 14 天需要的 72 張圖：人物 20 張、場景 48 張、封面與圖示 4 張。其他三位主角的劇情寫完後，可能會再補少量場景。
+這份清單給負責生圖的人或模型使用，涵蓋秀英線、金琳線與裴現線全部 14 天需要的 72 張圖：人物 20 張、場景 48 張、封面與圖示 4 張。其他兩位主角的劇情寫完後，可能會再補少量場景。
 
 人物外型以 `characters.md` 為準；兩份文件不一致時，照 `characters.md`。
 
@@ -218,10 +218,10 @@ Background illustration for a visual novel, flat cut-paper style with large simp
 |---|---|---|
 | `lanterns` | 沙灘，最後一夜。燈籠亮著 | `Night beach seen from above the seawall: five paper lanterns standing on the sand in a gentle curve along the waterline, evenly and widely spaced, each glowing warm, the middle one farthest away, a calm dark sea, a starry sky with an empty area in the upper middle.` |
 | `unlit` | 同一片沙灘，燈全部熄滅 | `Exactly the same beach and the same five lanterns, all of them switched off and seen only as dark shapes, cool pale moonlight on the sand, no moon visible.` |
-| `shop` | 裴現的花店，早上。秀英線結局 | `Small flower shop early in the morning: a half-raised metal shutter at the entrance in the middle with soft light coming in underneath, shelves of fresh flowers in simple pots on both sides, wooden counters at the left and right, cool fresh light.` |
+| `shop` | 裴現的花店，早上。秀英線與裴現線結局 | `Small flower shop early in the morning: a half-raised metal shutter at the entrance in the middle with soft light coming in underneath, shelves of fresh flowers in simple pots on both sides, wooden counters at the left and right, cool fresh light.` |
 | `theater` | 劇場，晚上。康琪的演出 | `Theater stage seen from the front rows: deep red curtains on both sides and along the top, one soft spotlight on an empty wooden stage, the backs of dark empty seats at the bottom.` |
 | `airport` | 機場，白天。秀英和琳的結局 | `Bright airport departure hall: a wide window with a large plain white airplane outside, rows of blue-grey seats at the left and right, a dark information board above showing only simple color bars, pale shiny floor.` |
-| `set` | 國外片場，下雪的夜晚。金琳線結局 | `Outside a film studio building on a snowy night: a large studio light on a tripod on the left shining across falling snow, a grey building with a warm lit doorway on the right, snow-covered ground, distant city windows.` |
+| `set` | 國外片場，下雪的夜晚。金琳線與裴現線結局 | `Outside a film studio building on a snowy night: a large studio light on a tripod on the left shining across falling snow, a grey building with a warm lit doorway on the right, snow-covered ground, distant city windows.` |
 
 `radio` 的時鐘在劇情裡停在 11:59，指針由程式畫上去，所以鐘面要留空。
 

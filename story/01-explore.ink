@@ -214,6 +214,12 @@ VAR on_meet = -> nobody
 // 第 5 天以後沒有人在時走 explore_late。explore 與 look 的步驟數不可增減，否則試玩版的存檔會接不上
 === function arrive(p) ===
 ~ temp who = who_at(p)
+{ who == "" && pov == "hyun":
+    // 裴現的探索文字另外寫在 35-hyun-shared.ink；先記住原本要去的事件
+    ~ meet_next = on_meet
+    ~ on_meet = -> hy_explore
+    ~ return "look"
+}
 { who == "" && day > 4:
     ~ return "nobody"
 }

@@ -171,6 +171,15 @@ VAR end_who = ""
     }
     ~ return "kitchen"
 }
+{ who == "lin" && pov == "hyun":
+    { e_lin:
+    - 0:
+        ~ return "garden"
+    - 1:
+        ~ return "balcony"
+    }
+    ~ return "entrance"
+}
 ~ temp n = e_lin
 { who == "suyoung":
     ~ n = e_suyoung

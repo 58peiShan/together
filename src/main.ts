@@ -591,7 +591,7 @@ function showTitle() {
   }
   if (outdated('auto')) actions.append(el('p', 'title-note', '劇本改版了，之前的進度無法接續，請重新開始。'));
   actions.append(button('新的開始', auto ? 'secondary' : 'primary', showSelect), button('讀取與設定', 'secondary', () => openSheet('menu')));
-  root.append(art('title-scene', scene('night', 0, 'YMin')), words, actions, el('p', 'credit', '目前開放兩位主角。人物與情節皆為虛構。'));
+  root.append(art('title-scene', scene('night', 0, 'YMin')), words, actions, el('p', 'credit', '目前開放三位主角。人物與情節皆為虛構。'));
   app.replaceChildren(root);
 }
 

@@ -4,10 +4,10 @@ import { compileStory } from './compile-ink.mjs';
 
 // 用法：node scripts/simulate.mjs [扮演者|all] [隨機次數] [每位專攻次數]
 const [, , who = 'all', runsArg = '300', focusArg = '80'] = process.argv;
-const POVS = who === 'all' ? ['suyoung', 'lin'] : [who];
+const POVS = who === 'all' ? ['suyoung', 'lin', 'hyun'] : [who];
 const RUNS = Number(runsArg), FOCUS = Number(focusArg);
 const NAMES = { hyun: '裴現', kangki: '康琪', wan: '孫完', suyoung: '秀英', lin: '琳' };
-const SPEAKERS = new Set([...Object.values(NAMES), '我', '製作人', '智友', '經紀人', '隨身聽']);
+const SPEAKERS = new Set([...Object.values(NAMES), '我', '製作人', '智友', '經紀人', '工讀生', '隨身聽']);
 const ENDINGS = { true: '滿月', hand: '牽手', other: '她走向別人', missed: '錯過', alone: '獨自離開', chaos: '修羅場' };
 const POSES = new Set(['normal', 'happy', 'shy', 'hurt']);
 const BGS = new Set(['house', 'living', 'kitchen', 'entrance', 'laundry', 'storage', 'garage', 'back', 'deck', 'garden', 'beach', 'room2', 'room3', 'lounge', 'balcony', 'roof', 'night', 'field', 'studio', 'radio', 'pier', 'shelter', 'market', 'greenhouse', 'inn', 'lighthouse', 'lanterns', 'unlit', 'arcade', 'airport', 'shop', 'theater', 'set']);
